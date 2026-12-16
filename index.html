@@ -148,11 +148,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .filters button:hover{border-color:rgba(255,255,255,.4)}
 .filters button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
 .filters .ct{font:500 11px var(--mono);opacity:.6;margin-left:6px}
-.tiles{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
-.tile{--c:var(--coral);position:relative;border-radius:var(--r);padding:24px;min-height:220px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);overflow:hidden;isolation:isolate;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s}
-.tile::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--c) 18%,transparent);opacity:0;transition:opacity .3s;z-index:-1}
+.tiles{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.tile{--c:var(--coral);position:relative;z-index:1;border-radius:var(--r);padding:24px;min-height:220px;background:#33163A;border:1px solid rgba(255,255,255,.09);overflow:hidden;isolation:isolate;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s}
+.tile::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--c) 18%,#33163A);opacity:0;transition:opacity .3s;z-index:-1}
 .tile:hover::before{opacity:1}
-.tile.big{grid-column:span 2;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.tile.big{grid-column:span 2;background:color-mix(in srgb,var(--c) 22%,#33163A)}
 .tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:var(--ink);margin-bottom:18px;box-shadow:0 10px 24px -10px var(--c)}
 .tile .ic svg{width:24px;height:24px}
 .tile .nm{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,#fff)}
@@ -261,6 +261,37 @@ form .full{grid-column:1/-1}
 #door.open .dr{transform:rotateY(92deg);filter:brightness(.6)}
 #door.open .seam{opacity:0;transition-delay:.15s}
 body.locked{overflow:hidden}
+
+/* plumbing */
+.feed{margin-top:34px;display:flex;flex-direction:column;align-items:center}
+.srcs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;width:100%}
+.src{position:relative;text-align:center;padding:12px 8px;border-radius:14px;background:#3A1A40;border:1px solid #57295C;font:700 14px var(--body);color:#F2DDE8}
+.src small{display:block;font:500 10.5px var(--mono);color:#C9AFC0;letter-spacing:.06em;margin-top:2px}
+.pp{position:relative;display:block;width:6px;background:#5E2C63;overflow:hidden;border-radius:3px}
+.ph{position:relative;height:6px;background:#5E2C63;overflow:hidden;border-radius:3px}
+.src .pp{position:absolute;top:100%;left:50%;margin-left:-3px;height:23px}
+.collector{display:flex;width:calc(100% - (100% - 60px)/6);margin-top:22px}
+.collector .ph{flex:1;border-radius:0}
+.vp{height:30px}
+.hub{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 30px;border-radius:20px;background:var(--coral);color:#fff;text-align:center;box-shadow:0 0 0 6px #5E2C63}
+.hub b{font:800 22px var(--display);letter-spacing:-.02em}
+.hub span{font:500 12px var(--mono)}
+.bead{position:absolute;display:block;width:6px;height:10px;border-radius:3px;background:var(--sun);left:0;top:-10px;animation:bdown 1.8s linear infinite}
+.ph .bead{width:10px;height:6px;top:0;left:-10px;animation:bright 2.6s linear infinite}
+.ph.rev .bead{animation-direction:reverse}
+@keyframes bdown{to{top:100%}}
+@keyframes bright{to{left:100%}}
+.tiles{position:relative}
+.riser,.manifold{position:absolute;z-index:0}
+.manifold{border-radius:0}
+@media (max-width:760px){.srcs{grid-template-columns:repeat(3,1fr);row-gap:12px}.src .pp,.collector{display:none}}
+/* butterfly */
+.fly{position:absolute;z-index:3;pointer-events:none;overflow:visible}
+.trail{fill:none;stroke:var(--coral);stroke-width:2.5;stroke-dasharray:1 11;stroke-linecap:round;animation:trail 1.2s linear infinite}
+@keyframes trail{to{stroke-dashoffset:-12}}
+.wt{transform-box:fill-box;transform-origin:50% 100%;animation:flap .22s ease-in-out infinite alternate}
+.wb{transform-box:fill-box;transform-origin:50% 0;animation:flap .22s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.2)}}
 </style>
 </head>
 <body class="locked">
@@ -342,8 +373,15 @@ body.locked{overflow:hidden}
   <div class="wrap">
     <span class="kicker rv">02 · The fix</span>
     <h2 class="rv d1">14 IR workflows. <em class="s g">On autopilot.</em></h2>
-    <p class="sub rv d2">We start where the busywork is heaviest: the Investor Relations task board. Pick an area, then hover to see what runs on its own.</p>
+    <p class="sub rv d2">Your data flows in once. The Sarvan engine cleans it, checks it and pipes it into every workflow, automatically. Pick an area to see where it lands.</p>
     <div class="filters rv d3" id="filters"></div>
+    <div class="feed rv d3" aria-hidden="true">
+      <div class="srcs"><div class="src">Registrar files<small>weekly</small><i class="pp"><b class="bead" style="animation-delay:-0.0s"></b></i></div><div class="src">Exchange filings<small>NSE</small><i class="pp"><b class="bead" style="animation-delay:-0.3s"></b></i></div><div class="src">Analyst reports<small>PDF</small><i class="pp"><b class="bead" style="animation-delay:-0.6s"></b></i></div><div class="src">Meetings<small>calendar</small><i class="pp"><b class="bead" style="animation-delay:-0.9s"></b></i></div><div class="src">News<small>every 15 min</small><i class="pp"><b class="bead" style="animation-delay:-1.2s"></b></i></div><div class="src">Market data<small>daily</small><i class="pp"><b class="bead" style="animation-delay:-1.5s"></b></i></div></div>
+      <div class="collector"><div class="ph"><b class="bead"></b><b class="bead" style="animation-delay:-1.3s"></b></div><div class="ph rev"><b class="bead"></b><b class="bead" style="animation-delay:-1.3s"></b></div></div>
+      <i class="pp vp"><b class="bead"></b><b class="bead" style="animation-delay:-.9s"></b></i>
+      <div class="hub"><b>⚙ Sarvan engine</b><span>clean · reconcile · fact-check · flag</span></div>
+      <i class="pp vp"><b class="bead"></b><b class="bead" style="animation-delay:-.9s"></b></i>
+    </div>
     <div class="tiles" id="tiles"></div>
   </div>
 </section>
@@ -353,10 +391,13 @@ body.locked{overflow:hidden}
     <span class="kicker rv">03 · How it works</span>
     <h2 class="rv d1">Set it up once. <em class="s g">It runs every day.</em></h2>
     <div class="flow" id="flow">
-      <svg class="wire" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#FF5A3C"/><stop offset="1" stop-color="#FF5A3C"/></linearGradient></defs>
-        <path d="M60,20 C260,-10 340,50 600,20 S940,-10 1140,20"/>
-      </svg>
+      <svg class="fly" id="fly" aria-hidden="true"><path id="flyp" class="trail" d="M0,0"/>
+        <g><animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#flyp"/></animateMotion>
+          <g transform="scale(1.7)">
+            <path class="wt" d="M-2,0 C-10,-20 -24,-22 -20,-7 C-18,-1 -8,1 -2,0Z M2,0 C6,-17 20,-19 16,-6 C14,-1 6,1 2,0Z" fill="#FF5A3C"/>
+            <path class="wb" d="M-2,0 C-8,12 -18,14 -15,5 C-13,1 -6,0 -2,0Z M2,0 C5,10 15,12 12,4 C11,1 5,0 2,0Z" fill="#FF9F1C"/>
+            <ellipse rx="9" ry="2.4" fill="#1B1020"/><path d="M8,-1 L14,-5 M8,1 L14,5" stroke="#1B1020" stroke-width="1.2" stroke-linecap="round"/>
+          </g></g></svg>
       <div class="fstep rv"><div class="num">1</div><h3>Connect</h3><p>Plug in your files and public sources once. Updates flow in on their own.</p><ul><li>Registrar files</li><li>Exchange filings</li><li>Analyst reports</li><li>Meetings</li><li>News</li></ul></div>
       <div class="fstep rv d1"><div class="num">2</div><h3>Automate</h3><p>Sarvan reconciles, summarises and checks every figure. No manual steps.</p><ul><li>Reconcile</li><li>Summarise</li><li>Fact-check</li><li>Flag deadlines</li></ul></div>
       <div class="fstep rv d2"><div class="num">3</div><h3>Ask</h3><p>Get answers, not spreadsheets: plain-English questions, sourced replies, one chat window.</p><ul><li>Daily digest by 7:30 a.m.</li><li>Answers cite sources</li></ul></div>
@@ -538,6 +579,25 @@ CATS.forEach(function(c,i){
   fl.appendChild(b);
 });
 document.querySelectorAll('.rv,#flow').forEach(function(el){io.observe(el)});
+function plumb(){
+  tiles.querySelectorAll('.riser,.manifold').forEach(function(r){r.remove()});
+  var cols=getComputedStyle(tiles).gridTemplateColumns.split(' ').length,gap=16,W=tiles.clientWidth,cw=(W-gap*(cols-1))/cols,H=tiles.offsetHeight,xs=[];
+  for(var i=0;i<cols;i++)xs.push(i*(cw+gap)+cw/2);
+  function beads(el,n,dur){for(var k=0;k<n;k++){var b=document.createElement('b');b.className='bead';b.style.animationDuration=dur+'s';b.style.animationDelay=(-k*dur/n)+'s';el.appendChild(b)}}
+  if(cols>1){[[xs[0],W/2,'ph manifold rev'],[W/2,xs[cols-1],'ph manifold']].forEach(function(m){var e=document.createElement('i');e.className=m[2];e.style.cssText='left:'+(m[0]-3)+'px;width:'+(m[1]-m[0]+6)+'px;top:-30px';beads(e,2,2.2);tiles.appendChild(e)})}
+  xs.forEach(function(x){var r=document.createElement('i');r.className='pp riser';r.style.cssText='left:'+(x-3)+'px;top:-30px;height:'+(H+30)+'px';var d=(H+30)/110;beads(r,Math.max(3,Math.round(H/160)),d);tiles.appendChild(r)});
+}
+function flyPath(){
+  var f=$('#flow'),sv=$('#fly'),W=f.offsetWidth,H=f.offsetHeight,p=70;
+  sv.style.left=-p+'px';sv.style.top=-p+'px';sv.setAttribute('width',W+2*p);sv.setAttribute('height',H+2*p);sv.setAttribute('viewBox',(-p)+' '+(-p)+' '+(W+2*p)+' '+(H+2*p));
+  var d='M-40,'+H/2+' C'+W*.12+',-70 '+W*.3+',-20 '+W*.5+',-40 S'+W*.86+',-75 '+(W+40)+','+H/2+' S'+W*.72+','+(H+70)+' '+W*.5+','+(H+40)+' S'+W*.1+','+(H+75)+' -40,'+H/2+' Z';
+  $('#flyp').setAttribute('d',d);
+}
+plumb();flyPath();
+addEventListener('resize',function(){plumb();flyPath()});
+if(document.fonts)document.fonts.ready.then(function(){plumb();flyPath()});
+addEventListener('load',function(){plumb();flyPath()});
+
 
 function fill(el,list){var h=list.map(function(x){return '<span>'+x+'</span>'}).join('');el.innerHTML=h+h}
 fill($('#mq1'),F.slice(0,7).map(function(f){return f[2]}));

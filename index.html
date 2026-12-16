@@ -21,7 +21,7 @@
   --r:22px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:0;scroll-snap-type:y proximity}
+html{scroll-behavior:smooth;scroll-padding-top:0;scroll-snap-type:y mandatory}
 body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
 p{margin:0}
@@ -39,7 +39,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .btn .arr{transition:transform .25s}
 .btn:hover .arr{transform:translateX(4px)}
 .sec{padding:120px 0;position:relative}
-.sec h2{font-size:clamp(38px,5.4vw,72px);margin:18px 0 18px}
+.sec h2{font-size:clamp(34px,4.6vw,60px);margin:14px 0 12px}
 .sub{color:var(--muted);font-size:19px;max-width:38em}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -59,7 +59,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .nav .btn{padding:11px 18px;font-size:14px}
 @media (max-width:860px){.nav ul{display:none}}
 
-.hero{position:relative;min-height:100vh;padding:150px 0 70px;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100vh;padding:100px 0 150px;overflow:hidden;isolation:isolate}
 .blob{display:none;position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;z-index:-2;animation:float 18s ease-in-out infinite;pointer-events:none}
 .b1{width:520px;height:520px;background:var(--saffron);top:-120px;left:-120px}
 .b2{width:460px;height:460px;background:var(--magenta);top:120px;right:-140px;animation-delay:-6s}
@@ -69,7 +69,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);font-size:14px;font-weight:600}
 .pill b{padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;font:600 11px/1 var(--mono);letter-spacing:.08em}
-.hero h1{font-size:clamp(50px,7.4vw,108px);font-weight:800;margin:24px 0 22px}
+.hero h1{font-size:clamp(46px,6.4vw,92px);font-weight:800;margin:20px 0 18px}
 .hero h1 em.s{display:block;font-size:1.04em}
 .rot{font-size:20px;color:var(--muted);min-height:1.6em}
 .rot .w{color:var(--ink);font-weight:700;border-bottom:3px solid var(--sun)}
@@ -87,7 +87,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .dots i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 .dots i:nth-child(1){background:var(--coral)}.dots i:nth-child(2){background:var(--sun)}.dots i:nth-child(3){background:var(--lime)}
 .tag{margin-left:auto;padding:4px 9px;border-radius:999px;background:rgba(255,210,63,.15);color:var(--sun);font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.chat{padding:22px;min-height:380px;display:flex;flex-direction:column;gap:14px}
+.chat{padding:20px;min-height:310px;display:flex;flex-direction:column;gap:14px}
 .msg{max-width:88%;padding:12px 15px;border-radius:16px;font-size:15px;line-height:1.5;animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
 .msg.u{align-self:flex-end;background:var(--coral);color:#fff;border-bottom-right-radius:5px;font-weight:600}
 .msg.a{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:5px}
@@ -110,6 +110,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @media (max-width:980px){.hero .grid{grid-template-columns:1fr}.chip{display:none}.app{transform:none}}
 
+.marqs{position:absolute;left:0;right:0;bottom:18px}
 .marq{background:var(--ink);color:#fff;padding:26px 0;overflow:hidden;transform:rotate(-1.5deg);margin:-10px -20px 0;position:relative;z-index:3;box-shadow:0 20px 40px -24px rgba(27,16,32,.6)}
 .marq.two{background:var(--saffron);transform:rotate(1.2deg);margin-top:-6px;z-index:2}
 .track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font:700 clamp(22px,2.6vw,34px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
@@ -120,19 +121,19 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .marq:hover .track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-.swaps{display:grid;gap:16px;margin-top:44px}
+.swaps{display:grid;gap:10px;margin-top:26px}
 .swap{display:grid;grid-template-columns:1fr 70px 1fr;align-items:stretch}
-.was,.now{border-radius:var(--r);padding:26px 28px}
+.was,.now{border-radius:18px;padding:14px 22px}
 .was{background:#fff;border:1px dashed #D8BFB0}
-.was h3{font-size:24px;margin:10px 0 6px;color:#8A7380;text-decoration:line-through;text-decoration-color:transparent;transition:text-decoration-color .6s .5s}
-.was p{color:#8A7380;font-size:15.5px}
+.was h3{font-size:19px;margin:4px 0 2px;color:#8A7380;text-decoration:line-through;text-decoration-color:transparent;transition:text-decoration-color .6s .5s}
+.was p{color:#8A7380;font-size:14px;line-height:1.45}
 .was .n{font:500 11.5px var(--mono);letter-spacing:.1em;color:#A88C99}
 .swap.in .was h3{text-decoration-color:var(--coral)}
 .now{background:var(--plum);color:#fff;transform:translateX(-24px);opacity:0;transition:all .7s cubic-bezier(.2,.8,.2,1) .35s;box-shadow:0 20px 40px -24px rgba(74,26,77,.8)}
 .swap.in .now{transform:none;opacity:1}
 .now .n{font:500 11.5px var(--mono);letter-spacing:.1em;color:var(--sun)}
-.now h3{font-size:26px;margin:10px 0 6px}
-.now p{color:#EBD3E2;font-size:15.5px}
+.now h3{font-size:20px;margin:4px 0 2px}
+.now p{color:#EBD3E2;font-size:14px;line-height:1.45}
 .swap:hover .now{background:#5A2160}
 .arw{display:grid;place-items:center;font:800 28px var(--display);color:var(--coral)}
 .swap.in .arw{animation:nudge 1.6s ease-in-out infinite}
@@ -164,11 +165,24 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @media (max-width:1020px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.tiles{grid-template-columns:1fr}.tile.big{grid-column:auto}}
 
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;position:relative}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px;margin-bottom:60px;position:relative}
 .flow svg.wire{position:absolute;left:0;right:0;top:58px;width:100%;height:40px;z-index:0;overflow:visible}
 .wire path{fill:none;stroke:url(#wg);stroke-width:3;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.2s cubic-bezier(.6,.1,.2,1)}
 .flow.in .wire path{stroke-dashoffset:0}
-.fstep{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.fstep{position:relative;z-index:1;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:28px;overflow:hidden;transition:border-color .4s,transform .4s,box-shadow .4s}
+.fstep::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--coral);transition:width 1.4s linear}
+.fstep.run{border-color:var(--coral);transform:translateY(-6px);box-shadow:0 18px 36px -22px rgba(255,90,60,.7)}
+.fstep.run::after,.fstep.done::after{width:100%}
+.fstep.done::after{background:var(--lime);transition:background .3s}
+.fstep .num{transition:transform .4s}
+.fstep.run .num{animation:spinpop .8s ease}
+@keyframes spinpop{40%{transform:scale(1.18) rotate(-8deg)}100%{transform:none}}
+.fstep .ok{position:absolute;top:22px;right:22px;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fstep.done .ok{transform:scale(1)}
+.flow .arr2{position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);display:grid;place-items:center;font:800 13px var(--display);color:var(--coral);z-index:2}
+.clock{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:500 13px var(--mono);color:var(--muted)}
+.clock i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(198,232,59,.7);animation:live 1.6s infinite}
+@keyframes live{70%{box-shadow:0 0 0 10px rgba(198,232,59,0)}}
 .fstep .num{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font:800 24px var(--display);color:#fff;margin-bottom:20px;background:var(--saffron)}
 .fstep:nth-of-type(2) .num{background:var(--coral)}.fstep:nth-of-type(3) .num{background:var(--magenta)}
 .fstep h3{font-size:28px;margin-bottom:8px}
@@ -191,21 +205,24 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .gbtns{display:flex;gap:10px}
 .gbtns button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:20px;cursor:pointer;transition:all .2s;color:var(--ink)}
 .gbtns button:hover{background:var(--ink);color:#fff}
-.glider{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:40px}
+.glider{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:24px}
 .glider::-webkit-scrollbar{display:none}
-.slide{border-radius:28px;padding:32px;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:transform .4s}
+.slide{border-radius:22px;padding:22px 24px;min-height:0;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:transform .4s}
 .slide:hover{transform:translateY(-8px) rotate(-.6deg)}
 .slide .wk{font:500 13px var(--mono);letter-spacing:.12em}
-.slide h3{font-size:40px;margin:14px 0}
-.slide .big{font:800 120px/0.8 var(--display);opacity:.18;letter-spacing:-.06em}
+.slide h3{font-size:26px;margin:8px 0 6px}
+.slide .big{font:800 54px/0.8 var(--display);opacity:.18;letter-spacing:-.04em;margin-top:10px}
 .s1{background:var(--sun)}.s2{background:var(--saffron)}.s3{background:#FF8C7A}.s4{background:#F48FC0}.s5{background:var(--plum);color:#fff}.s6{background:var(--lime)}
-.s5 ul,.s6 ul{margin:10px 0 0;padding-left:18px;font-size:16px}
-.s5 li,.s6 li{margin:6px 0}
+.s5 ul,.s6 ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.s5 li,.s6 li{margin:3px 0}
 @media (max-width:980px){.glider{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.glider{grid-template-columns:1fr}}
 
-.name{text-align:center;padding:120px 24px;overflow:hidden;position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.hero,.name,#why,#board,#how,#ask,#pilot,#contact{scroll-snap-align:start}
+.name{text-align:center;padding:90px 24px 40px;overflow:hidden;position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero,.name,#why,#board,#how,#ask,#value,#contact{scroll-snap-align:start;scroll-snap-stop:always;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.sec{padding:92px 0 44px}
+.hero>.wrap,.sec>.wrap{width:100%}
+@media (max-height:680px),(max-width:860px){html{scroll-snap-type:y proximity}.hero,.name,#why,#board,#how,#ask,#value,#contact{min-height:0}}
 .sec{scroll-margin-top:0}
 .snav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
 .snav a{position:relative;display:block;width:10px;height:10px;border-radius:50%;background:rgba(27,16,32,.2);transition:all .3s}
@@ -234,7 +251,7 @@ form .full{grid-column:1/-1}
 .fld input:focus,.fld textarea:focus,.fld select:focus{outline:0;border-color:var(--coral);background:rgba(255,255,255,.08)}
 .fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label,.fld.sel label{top:7px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
 .status{grid-column:1/-1;min-height:1.4em;font-size:15px;color:var(--sun)}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 38px 40px;font-size:14px;color:#C9AFC0;border-top:1px solid rgba(255,255,255,.1);margin-top:90px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 38px 40px;font-size:14px;color:#C9AFC0;border-top:1px solid rgba(255,255,255,.1);margin-top:36px}
 @media (max-width:900px){.contact .grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.board,.contact{border-radius:28px;margin-left:8px;margin-right:8px}}
 
 /* door intro */
@@ -292,6 +309,39 @@ body.locked{overflow:hidden}
 .wt{transform-box:fill-box;transform-origin:50% 100%;animation:flap .22s ease-in-out infinite alternate}
 .wb{transform-box:fill-box;transform-origin:50% 0;animation:flap .22s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleY(.2)}}
+
+/* chip circuit */
+.circuit{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:110px;align-items:center;margin-top:28px}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.wbase{fill:none;stroke:#5E2C63;stroke-width:4;stroke-linecap:round}
+.wflow{fill:none;stroke:var(--sun);stroke-width:4;stroke-linecap:round;stroke-dasharray:3 22;animation:wflow 1.1s linear infinite}
+@keyframes wflow{to{stroke-dashoffset:-25}}
+.col{display:grid;gap:9px;position:relative;z-index:1}
+.lab{font:500 11px var(--mono);letter-spacing:.16em;color:var(--sun);margin-bottom:4px}
+.outs .lab{text-align:left}
+.io{background:#33163A;border:1px solid #57295C;border-radius:12px;padding:9px 14px;transition:transform .3s,border-color .3s}
+.io b{display:block;font:700 15.5px var(--body);color:#fff}
+.io small{font:500 11.5px var(--mono);color:#C9AFC0}
+.io:hover{transform:translateX(4px);border-color:var(--coral)}
+.iout{border-left:4px solid var(--coral)}
+.iin{border-right:4px solid var(--saffron)}
+.chipw{position:relative;z-index:1}
+.chipx{position:relative;width:240px;height:240px;border-radius:26px;background:#1B1020;border:2px solid #5E2C63;display:grid;place-items:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,60,.0)}50%{box-shadow:0 0 0 14px rgba(255,90,60,.18)}}
+.die{width:164px;height:164px;border-radius:18px;background:var(--coral);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px}
+.die b{font:800 26px var(--display);letter-spacing:-.02em}
+.die small{font:500 10.5px/1.4 var(--mono);opacity:.92}
+.die .lg{width:30px;height:30px;border-radius:9px;background:#fff;position:relative}
+.die .lg::after{content:"";position:absolute;inset:8px;border-radius:3px;background:var(--coral)}
+.pins{position:absolute;display:flex;justify-content:space-evenly}
+.pins i{display:block;background:#8A5A8E;border-radius:2px}
+.pins.t,.pins.b{left:24px;right:24px;height:14px}
+.pins.t{top:-14px}.pins.b{bottom:-14px}
+.pins.t i,.pins.b i{width:6px;height:14px}
+.pins.l,.pins.r{top:24px;bottom:24px;width:14px;flex-direction:column}
+.pins.l{left:-14px}.pins.r{right:-14px}
+.pins.l i,.pins.r i{width:14px;height:6px}
+@media (max-width:980px){.circuit{grid-template-columns:1fr;gap:40px;justify-items:center}.col{width:100%;max-width:420px}.wires{display:none}.chipw::before,.chipw::after{content:"↓";position:absolute;left:50%;transform:translateX(-50%);font:800 26px var(--display);color:var(--sun)}.chipw::before{top:-38px}.chipw::after{bottom:-40px}}
 </style>
 </head>
 <body class="locked">
@@ -301,7 +351,7 @@ body.locked{overflow:hidden}
 <div class="prog" id="prog"></div>
 <nav class="snav" id="snav" aria-label="Sections">
   <a href="#top"><span>Start</span></a><a href="#name"><span>Sarva</span></a><a href="#why"><span>Problem</span></a><a href="#board"><span>Automations</span></a>
-  <a href="#how"><span>How it works</span></a><a href="#ask"><span>Try it</span></a><a href="#pilot"><span>Pilot</span></a><a href="#contact"><span>Demo</span></a>
+  <a href="#how"><span>How it works</span></a><a href="#ask"><span>Try it</span></a><a href="#value"><span>Value</span></a><a href="#contact"><span>Demo</span></a>
 </nav>
 
 <header class="nav">
@@ -312,7 +362,7 @@ body.locked{overflow:hidden}
       <li><a href="#board">Automations</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#ask">Try it</a></li>
-      <li><a href="#pilot">Pilot</a></li>
+      <li><a href="#value">Value</a></li>
     </ul></nav>
     <a class="btn hot" href="#contact">Request a demo <span class="arr">→</span></a>
   </div>
@@ -323,7 +373,7 @@ body.locked{overflow:hidden}
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
   <div class="wrap grid">
     <div>
-      <span class="pill rv"><b>AI</b> Finance automation · starting with Investor Relations</span>
+      <span class="pill rv"><b>AI</b> AI transformation for intelligent investor management</span>
       <h1 class="rv d1">Finance busywork, <em class="s g">automated.</em></h1>
       <p class="rot rv d2">Sarvan runs your <span class="w" id="rotw">shareholding analysis</span><span class="caret"></span></p>
       <p class="tagl rv d2">Every finance function. One intelligence.</p>
@@ -342,10 +392,9 @@ body.locked{overflow:hidden}
       </div>
     </div>
   </div>
+  <div class="marqs"><div class="marq" aria-hidden="true"><div class="track" id="mq1"></div></div><div class="marq two" aria-hidden="true"><div class="track" id="mq2"></div></div></div>
 </section>
 
-<div class="marq" aria-hidden="true"><div class="track" id="mq1"></div></div>
-<div class="marq two" aria-hidden="true"><div class="track" id="mq2"></div></div>
 
 <section class="name" id="name">
   <span class="dev rv" lang="sa">सर्व</span>
@@ -372,16 +421,16 @@ body.locked{overflow:hidden}
   <div class="wrap">
     <span class="kicker rv">02 · The fix</span>
     <h2 class="rv d1">14 IR workflows. <em class="s g">On autopilot.</em></h2>
-    <p class="sub rv d2">Your data flows in once. The Sarvan engine cleans it, checks it and pipes it into every workflow, automatically. Pick an area to see where it lands.</p>
-    <div class="filters rv d3" id="filters"></div>
-    <div class="feed rv d3" aria-hidden="true">
-      <div class="srcs"><div class="src">Registrar files<small>weekly</small><i class="pp"><b class="bead" style="animation-delay:-0.0s"></b></i></div><div class="src">Exchange filings<small>NSE</small><i class="pp"><b class="bead" style="animation-delay:-0.3s"></b></i></div><div class="src">Analyst reports<small>PDF</small><i class="pp"><b class="bead" style="animation-delay:-0.6s"></b></i></div><div class="src">Meetings<small>calendar</small><i class="pp"><b class="bead" style="animation-delay:-0.9s"></b></i></div><div class="src">News<small>every 15 min</small><i class="pp"><b class="bead" style="animation-delay:-1.2s"></b></i></div><div class="src">Market data<small>daily</small><i class="pp"><b class="bead" style="animation-delay:-1.5s"></b></i></div></div>
-      <div class="collector"><div class="ph"><b class="bead"></b><b class="bead" style="animation-delay:-1.3s"></b></div><div class="ph rev"><b class="bead"></b><b class="bead" style="animation-delay:-1.3s"></b></div></div>
-      <i class="pp vp"><b class="bead"></b><b class="bead" style="animation-delay:-.9s"></b></i>
-      <div class="hub"><b>⚙ Sarvan engine</b><span>clean · reconcile · fact-check · flag</span></div>
-      <i class="pp vp"><b class="bead"></b><b class="bead" style="animation-delay:-.9s"></b></i>
+    <p class="sub rv d2">Raw data goes in. Finished IR work comes out. Sarvan AI sits in the middle and does the processing, automatically.</p>
+    <div class="circuit rv d3" id="circuit">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="col ins"><span class="lab">INPUT</span><div class="io iin"><b>Registrar files</b><small>weekly</small></div><div class="io iin"><b>Exchange filings</b><small>NSE</small></div><div class="io iin"><b>Analyst reports</b><small>PDF</small></div><div class="io iin"><b>Meetings & calls</b><small>calendar</small></div><div class="io iin"><b>News</b><small>every 15 min</small></div><div class="io iin"><b>Market data</b><small>daily</small></div></div>
+      <div class="chipw"><div class="chipx" id="chipx">
+        <div class="pins t"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins b"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins l"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins r"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="die"><span class="lg"></span><b>Sarvan AI</b><small>clean · reconcile · check · answer</small></div>
+      </div></div>
+      <div class="col outs"><span class="lab">OUTPUT</span><div class="io iout"><b>Shareholding insights</b><small>who bought, who sold</small></div><div class="io iout"><b>Consensus & accuracy</b><small>every report checked</small></div><div class="io iout"><b>Minutes & transcripts</b><small>filed, fact-checked</small></div><div class="io iout"><b>Disclosure drafts</b><small>LODR, on time</small></div><div class="io iout"><b>Peer & market digest</b><small>by 7:30 a.m.</small></div><div class="io iout"><b>Answers in chat</b><small>with sources</small></div></div>
     </div>
-    <div class="tiles" id="tiles"></div>
   </div>
 </section>
 
@@ -389,23 +438,23 @@ body.locked{overflow:hidden}
   <div class="wrap">
     <span class="kicker rv">03 · How it works</span>
     <h2 class="rv d1">Set it up once. <em class="s g">It runs every day.</em></h2>
+    <span class="clock rv d2"><i></i>Live · last run <b id="lastrun">today, 07:30</b></span>
     <div class="flow" id="flow">
-      <svg class="fly" id="fly" aria-hidden="true"><path id="flyp" class="trail" d="M0,0"/></svg>
-      <div class="fstep rv"><div class="num">1</div><h3>Connect</h3><p>Plug in your files and public sources once. Updates flow in on their own.</p><ul><li>Registrar files</li><li>Exchange filings</li><li>Analyst reports</li><li>Meetings</li><li>News</li></ul></div>
-      <div class="fstep rv d1"><div class="num">2</div><h3>Automate</h3><p>Sarvan reconciles, summarises and checks every figure. No manual steps.</p><ul><li>Reconcile</li><li>Summarise</li><li>Fact-check</li><li>Flag deadlines</li></ul></div>
-      <div class="fstep rv d2"><div class="num">3</div><h3>Ask</h3><p>Get answers, not spreadsheets: plain-English questions, sourced replies, one chat window.</p><ul><li>Daily digest by 7:30 a.m.</li><li>Answers cite sources</li></ul></div>
+      <div class="fstep rv"><span class="ok">✓</span><div class="num">1</div><h3>Connect</h3><p>Plug in your files and public sources once. Updates flow in on their own.</p><ul><li>Registrar files</li><li>Exchange filings</li><li>Analyst reports</li><li>Meetings</li><li>News</li></ul></div>
+      <div class="fstep rv d1"><span class="ok">✓</span><div class="num">2</div><h3>Automate</h3><p>Sarvan reconciles, summarises and checks every figure. No manual steps.</p><ul><li>Reconcile</li><li>Summarise</li><li>Fact-check</li><li>Flag deadlines</li></ul></div>
+      <div class="fstep rv d2"><span class="ok">✓</span><div class="num">3</div><h3>Ask</h3><p>Get answers, not spreadsheets: plain-English questions, sourced replies, one chat window.</p><ul><li>Daily digest by 7:30 a.m.</li><li>Answers cite sources</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="ask" style="padding-top:20px">
+<section class="sec" id="ask">
   <div class="wrap play">
     <div>
       <span class="kicker rv">04 · See it work</span>
       <h2 class="rv d1">Ask. Get answers, <em class="s g">not spreadsheets.</em></h2>
       <p class="sub rv d2">Tap a question to see the kind of answer Sarvan gives.</p>
       <div class="prompts rv d3" id="prompts"></div>
-      <p class="fine">Sample answers with made-up figures. Real answers use the data connected in your pilot.</p>
+      <p class="fine">Sample answers with made-up figures. Real answers use your own connected data.</p>
     </div>
     <div class="stage rv d2">
       <div class="app">
@@ -416,20 +465,18 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<section class="sec" id="pilot" style="padding-top:40px">
+<section class="sec" id="value">
   <div class="wrap">
-    <div class="glide-head">
-      <div><span class="kicker rv">05 · Prove the ROI</span>
-      <h2 class="rv d1">Automation you can measure, <em class="s g">in 4–6 weeks.</em></h2>
-      <p class="sub rv d2">Agree scope, timelines and success measures before expanding across the IR function.</p></div>
-    </div>
+    <span class="kicker rv">05 · Proven value</span>
+    <h2 class="rv d1">Measurable returns. <em class="s g">Proven automation.</em></h2>
+    <p class="sub rv d2">Every workflow is benchmarked before we switch it on, so the value is visible, not assumed.</p>
     <div class="glider">
-      <article class="slide s1"><div><span class="wk">WEEK 1</span><h3>Scope &amp; align</h3><p>Select modules, users, data sources and success measures.</p></div><span class="big">01</span></article>
-      <article class="slide s2"><div><span class="wk">WEEKS 2–3</span><h3>Configure &amp; load</h3><p>Set up the pilot using agreed company data and historical records.</p></div><span class="big">02</span></article>
-      <article class="slide s3"><div><span class="wk">WEEK 4</span><h3>Enable &amp; test</h3><p>Walk through workflows, validate outputs and train users.</p></div><span class="big">03</span></article>
-      <article class="slide s4"><div><span class="wk">WEEKS 5–6</span><h3>Review outcomes</h3><p>Assess results against agreed measures and define next steps.</p></div><span class="big">04</span></article>
-      <article class="slide s5"><div><span class="wk">WE MEASURE</span><h3>Success</h3><ul><li>Time to prepare shareholding updates</li><li>Time to prepare for investor meetings</li><li>Accuracy and consistency of key information</li></ul></div></article>
-      <article class="slide s6"><div><span class="wk">WE AGREE</span><h3>Ground rules</h3><ul><li>Data sources and ownership</li><li>User access, confidentiality and permissions</li><li>Validation and review process</li></ul></div></article>
+      <article class="slide s1 rv"><div><span class="wk">STEP 1 · DISCOVER</span><h3>Map the busywork</h3><p>We find the repeat tasks that eat your team's week and set the baseline.</p></div><span class="big">01</span></article>
+      <article class="slide s2 rv d1"><div><span class="wk">STEP 2 · CONNECT</span><h3>Plug in once</h3><p>Your files, filings and market sources connect securely. No re-keying.</p></div><span class="big">02</span></article>
+      <article class="slide s3 rv d2"><div><span class="wk">STEP 3 · AUTOMATE</span><h3>Switch it on</h3><p>Workflows go live with every output validated by your team.</p></div><span class="big">03</span></article>
+      <article class="slide s4 rv d3"><div><span class="wk">STEP 4 · MEASURE</span><h3>Prove the return</h3><p>Hours saved, errors caught and turnaround time, tracked against the baseline.</p></div><span class="big">04</span></article>
+      <article class="slide s5 rv d1"><div><span class="wk">WHAT WE MEASURE</span><h3>Returns</h3><ul><li>Time to prepare shareholding updates</li><li>Time to prepare for investor meetings</li><li>Accuracy and consistency of key information</li></ul></div></article>
+      <article class="slide s6 rv d2"><div><span class="wk">BUILT IN</span><h3>Trust &amp; control</h3><ul><li>Your data stays yours</li><li>Role-based access and confidentiality</li><li>Human review before anything goes out</li></ul></div></article>
     </div>
   </div>
 </section>
@@ -441,7 +488,7 @@ body.locked{overflow:hidden}
     <div>
       <span class="kicker rv">Request a demo</span>
       <h2 class="rv d1">See your first workflow <em class="s g">automated.</em></h2>
-      <p class="sub rv d2">Tell us which tasks eat your team's week. We will show you which ones Sarvan can run on its own, and propose a pilot.</p>
+      <p class="sub rv d2">Tell us which tasks eat your team's week. We will show you which ones Sarvan can run on its own, and what the return looks like.</p>
       <a class="mail rv d3" href="mailto:hello@sarvanai.com">hello@sarvanai.com</a>
     </div>
     <form id="demo-form" class="rv d2" method="POST" action="https://api.web3forms.com/submit">
@@ -555,41 +602,29 @@ var F=[
  ['mk','Daily digest','Your morning, on one page.','News, filings and sentiment by 7:30 a.m.','sun'],
  ['ai','AI assistant','Ask. Get answers with sources.','Plain-English questions across every module.','chat']
 ];
-var CATS=[['all','All'],['sh','Shareholders'],['an','Analysts'],['me','Meetings'],['di','Disclosure'],['mk','Market'],['ai','AI']];
-var tiles=$('#tiles'),fl=$('#filters');
-F.forEach(function(f,i){
-  var d=document.createElement('article');d.className='tile rv t-'+f[0]+(f[5]?' big':'')+' d'+(i%4);d.dataset.c=f[0];
-  d.innerHTML='<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[f[4]]+'</svg></div><span class="nm">'+f[1]+'</span><h3>'+f[2]+'</h3><p>'+f[3]+'</p>';
-  tiles.appendChild(d);
-  d.addEventListener('pointermove',function(e){var r=d.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;d.style.setProperty('--mx',x+'px');d.style.setProperty('--my',y+'px');if(!RM)d.style.transform='perspective(900px) rotateX('+((y/r.height-.5)*-6)+'deg) rotateY('+((x/r.width-.5)*6)+'deg) translateY(-4px)'});
-  d.addEventListener('pointerleave',function(){d.style.transform=''});
-});
-CATS.forEach(function(c,i){
-  var n=c[0]==='all'?F.length:F.filter(function(f){return f[0]===c[0]}).length;
-  var b=document.createElement('button');b.type='button';b.innerHTML=c[1]+'<span class="ct">'+n+'</span>';b.setAttribute('aria-pressed',i===0?'true':'false');
-  b.onclick=function(){fl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
-    tiles.querySelectorAll('.tile').forEach(function(t){t.classList.toggle('dim',c[0]!=='all'&&t.dataset.c!==c[0])})};
-  fl.appendChild(b);
-});
 document.querySelectorAll('.rv,#flow').forEach(function(el){io.observe(el)});
-function plumb(){
-  tiles.querySelectorAll('.riser,.manifold').forEach(function(r){r.remove()});
-  var cols=getComputedStyle(tiles).gridTemplateColumns.split(' ').length,gap=16,W=tiles.clientWidth,cw=(W-gap*(cols-1))/cols,H=tiles.offsetHeight,xs=[];
-  for(var i=0;i<cols;i++)xs.push(i*(cw+gap)+cw/2);
-  function beads(el,n,dur){for(var k=0;k<n;k++){var b=document.createElement('b');b.className='bead';b.style.animationDuration=dur+'s';b.style.animationDelay=(-k*dur/n)+'s';el.appendChild(b)}}
-  if(cols>1){[[xs[0],W/2,'ph manifold rev'],[W/2,xs[cols-1],'ph manifold']].forEach(function(m){var e=document.createElement('i');e.className=m[2];e.style.cssText='left:'+(m[0]-3)+'px;width:'+(m[1]-m[0]+6)+'px;top:-30px';beads(e,2,2.2);tiles.appendChild(e)})}
-  xs.forEach(function(x){var r=document.createElement('i');r.className='pp riser';r.style.cssText='left:'+(x-3)+'px;top:-30px;height:'+(H+30)+'px';var d=(H+30)/110;beads(r,Math.max(3,Math.round(H/160)),d);tiles.appendChild(r)});
+function wires(){
+  var c=$('#circuit'),sv=$('#wires');if(getComputedStyle(sv).display==='none')return;
+  var R=c.getBoundingClientRect(),ch=$('#chipx').getBoundingClientRect(),h='';
+  function pt(r,side){return side==='r'?[r.right-R.left,r.top+r.height/2-R.top]:[r.left-R.left,r.top+r.height/2-R.top]}
+  var ins=c.querySelectorAll('.iin'),outs=c.querySelectorAll('.iout');
+  function pinY(i,n){return ch.top-R.top+24+(ch.height-48)*((i+.5)/n)}
+  function curve(a,b){var m=(a[0]+b[0])/2;return 'M'+a[0]+','+a[1]+' C'+m+','+a[1]+' '+m+','+b[1]+' '+b[0]+','+b[1]}
+  ins.forEach(function(e,i){var d=curve(pt(e.getBoundingClientRect(),'r'),[ch.left-R.left-14,pinY(i,ins.length)]);h+='<path class="wbase" d="'+d+'"/><path class="wflow" style="animation-delay:-'+(i*.17)+'s" d="'+d+'"/>'});
+  outs.forEach(function(e,i){var d=curve([ch.right-R.left+14,pinY(i,outs.length)],pt(e.getBoundingClientRect(),'l'));h+='<path class="wbase" d="'+d+'"/><path class="wflow" style="animation-delay:-'+(i*.17)+'s" d="'+d+'"/>'});
+  sv.innerHTML=h;
 }
-function flyPath(){
-  var f=$('#flow'),sv=$('#fly'),W=f.offsetWidth,H=f.offsetHeight,p=70;
-  sv.style.left=-p+'px';sv.style.top=-p+'px';sv.setAttribute('width',W+2*p);sv.setAttribute('height',H+2*p);sv.setAttribute('viewBox',(-p)+' '+(-p)+' '+(W+2*p)+' '+(H+2*p));
-  var d='M-40,'+H/2+' C'+W*.12+',-70 '+W*.3+',-20 '+W*.5+',-40 S'+W*.86+',-75 '+(W+40)+','+H/2+' S'+W*.72+','+(H+70)+' '+W*.5+','+(H+40)+' S'+W*.1+','+(H+75)+' -40,'+H/2+' Z';
-  $('#flyp').setAttribute('d',d);
-}
-plumb();flyPath();
-addEventListener('resize',function(){plumb();flyPath()});
-if(document.fonts)document.fonts.ready.then(function(){plumb();flyPath()});
-addEventListener('load',function(){plumb();flyPath()});
+wires();
+
+(function(){var st=[].slice.call(document.querySelectorAll('#flow .fstep')),i=0;
+  function tick(){if(i===st.length){st.forEach(function(e){e.classList.remove('run','done')});i=0;return setTimeout(tick,700)}
+    if(i>0){st[i-1].classList.remove('run');st[i-1].classList.add('done')}
+    st[i].classList.add('run');i++;setTimeout(i===st.length?function(){st[i-1].classList.remove('run');st[i-1].classList.add('done');setTimeout(tick,1800)}:tick,1600)}
+  setTimeout(tick,800);})();
+addEventListener('resize',function(){wires()});
+if(document.fonts)document.fonts.ready.then(function(){wires()});
+addEventListener('load',function(){wires()});
+setTimeout(wires,1200);
 
 
 function fill(el,list){var h=list.map(function(x){return '<span>'+x+'</span>'}).join('');el.innerHTML=h+h}

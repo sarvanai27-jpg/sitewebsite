@@ -37,6 +37,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:6px;font:600 15px/1 var(--body);text-decoration:none;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn:hover{filter:brightness(1.08)}
+.name{margin-top:14px;color:var(--muted);font-size:15px;max-width:34em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -96,9 +97,10 @@ table.mini td:nth-child(n+2),table.mini th:nth-child(n+2){text-align:right}
   <div class="wrap">
     <div class="grid">
       <div>
-        <p class="eyebrow">IR Intelligence by Sarvan AI</p>
-        <h1>See your IR function with greater clarity.</h1>
-        <p class="lead">An AI-powered workspace for investor relations teams. Shareholders, analysts, peers and market data in one connected record.</p>
+        <p class="eyebrow">Sarvan AI · starting with Investor Relations</p>
+        <h1>Every finance function. One intelligence.</h1>
+        <p class="lead">An AI-powered platform that updates in real time and generates insights for management. Get all your queries answered through a single chat window.</p>
+        <p class="name"><em>Sarva</em> is Sanskrit for “all” or “whole”: one intelligence that covers the whole finance function. We delivered measured improvement in KPIs of the Investor Relations vertical.</p>
         <div class="cta">
           <a class="btn" href="#contact">Request a demo</a>
           <a class="btn ghost" href="#pilot">See the 4–6 week pilot</a>
@@ -153,14 +155,12 @@ table.mini td:nth-child(n+2),table.mini th:nth-child(n+2){text-align:right}
     <h2>Investor relations is still fragmented across tools and teams.</h2>
     <p class="sub">Critical information is spread across spreadsheets, inboxes, PDFs and multiple market sources.</p>
     <div class="ledger">
-      <div class="row"><span class="n">01</span><div><h3>Shareholding</h3><p>Weekly registrar files are manually mapped and analysed.</p></div></div>
-      <div class="row"><span class="n">02</span><div><h3>Meetings</h3><p>Requests, discussion notes and follow-ups sit across inboxes and notebooks.</p></div></div>
-      <div class="row"><span class="n">03</span><div><h3>Analysts</h3><p>Reports are reviewed manually and estimates are re-entered.</p></div></div>
-      <div class="row"><span class="n">04</span><div><h3>Peers</h3><p>Results, filings and peer activity are tracked across multiple sources.</p></div></div>
-      <div class="row"><span class="n">05</span><div><h3>Market</h3><p>Share price, volumes and news are monitored in different places.</p></div></div>
-      <div class="row"><span class="n">06</span><div><h3>Targeting</h3><p>Limited visibility into peer investors and shareholder movements.</p></div></div>
+      <div class="row"><span class="n">01</span><div><h3>Bandwidth</h3><p>Significant IR bandwidth is consumed by collating, organising and analysing data instead of meeting new investors.</p></div></div>
+      <div class="row"><span class="n">02</span><div><h3>Consistency</h3><p>Different files and poorly maintained records lead to inconsistent communication.</p></div></div>
+      <div class="row"><span class="n">03</span><div><h3>Targeting</h3><p>Investor CRM and targeting process is not efficient.</p></div></div>
+      <div class="row"><span class="n">04</span><div><h3>Peer intelligence</h3><p>Management desires quicker turnaround on peer intelligence.</p></div></div>
     </div>
-    <p class="result"><strong>The result:</strong> duplicate effort, inconsistent communication, fragmented intelligence and slower decision-making.</p>
+    <p class="result"><strong>The solution:</strong> an AI-powered dynamic platform that updates in real time and generates insights for management, with every query answered through a single chat window.</p>
 
     <div style="margin-top:72px">
       <p class="eyebrow">Why it matters</p>
@@ -179,25 +179,37 @@ table.mini td:nth-child(n+2),table.mini th:nth-child(n+2){text-align:right}
 .band{background:var(--band);color:var(--band-ink)}
 .band .sub,.band .mod p{color:color-mix(in srgb,var(--band-ink) 72%,transparent)}
 .band .eyebrow{color:#3FC1B8}
-.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:40px;background:color-mix(in srgb,var(--band-ink) 18%,transparent);border:1px solid color-mix(in srgb,var(--band-ink) 18%,transparent);border-radius:10px;overflow:hidden}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:40px;background:color-mix(in srgb,var(--band-ink) 18%,transparent);border:1px solid color-mix(in srgb,var(--band-ink) 18%,transparent);border-radius:10px;overflow:hidden}
 .mod{background:var(--band);padding:28px}
 .mod .n{font:500 12px var(--mono);color:#3FC1B8;letter-spacing:.1em}
-.mod h3{font-size:24px;margin:10px 0 14px}
+.mod h3{font-size:22px;margin:10px 0 8px}
 .mod ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .mod li{font:400 13px var(--mono);padding:6px 10px;border:1px solid color-mix(in srgb,var(--band-ink) 25%,transparent);border-radius:999px}
 .one{margin-top:24px;font-size:16px;color:color-mix(in srgb,var(--band-ink) 80%,transparent)}
-@media (max-width:760px){.mods{grid-template-columns:1fr}}
+@media (max-width:980px){.mods{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.mods{grid-template-columns:1fr}}
 </style>
 <section class="sec band" id="platform">
   <div class="wrap">
     <p class="eyebrow">The platform</p>
-    <h2>One connected workspace for your IR function.</h2>
-    <p class="sub">A shared view of shareholders, analysts, markets and investor communications, with AI-powered intelligence across the platform.</p>
+    <h2>Investor Relations Task Board.</h2>
+    <p class="sub">Fourteen tools for the IR team, connected to one record and one chat window.</p>
     <div class="mods">
-      <div class="mod"><span class="n">01</span><h3>Shareholder intelligence</h3><ul><li>Shareholding movements</li><li>Investor directory</li><li>Meetings tracker</li></ul></div>
-      <div class="mod"><span class="n">02</span><h3>Analyst intelligence</h3><ul><li>Report summaries</li><li>Consensus and target prices</li><li>Estimate revisions</li></ul></div>
-      <div class="mod"><span class="n">03</span><h3>Investor communications</h3><ul><li>Results library</li><li>Exchange filings</li><li>Financial summary and data room</li><li>Meetings tracker</li></ul></div>
-      <div class="mod"><span class="n">04</span><h3>Market intelligence</h3><ul><li>Share price and volumes</li><li>Peer benchmarking</li><li>News and daily digest</li></ul></div>
+      <div class="mod"><span class="n">01 · SHAREHOLDING PULSE</span><h3>Who bought. Who sold.</h3><p>Weekly registrar files, reconciled and explained.</p></div>
+      <div class="mod"><span class="n">02 · MEETING RECORDER</span><h3>Record. Transcribe. Remember.</h3><p>Minutes, summaries and key figures from every meeting.</p></div>
+      <div class="mod"><span class="n">03 · INVESTOR DIRECTORY</span><h3>Know every holder.</h3><p>Holdings, history and style for each institution.</p></div>
+      <div class="mod"><span class="n">04 · INVESTOR TARGETING</span><h3>Find your next investor.</h3><p>Funds buying your peers, ranked for outreach.</p></div>
+      <div class="mod"><span class="n">05 · ANALYST CONSENSUS</span><h3>The street, in one table.</h3><p>Estimates, targets and ratings, built from every report.</p></div>
+      <div class="mod"><span class="n">06 · REPORT ACCURACY CHECK</span><h3>Catch analyst errors early.</h3><p>Figures in reports checked against your published results.</p></div>
+      <div class="mod"><span class="n">07 · EARNINGS PREPARATION</span><h3>No surprises on the call.</h3><p>Results against consensus, with likely questions answered.</p></div>
+      <div class="mod"><span class="n">08 · RECORDINGS AND TRANSCRIPTS</span><h3>Filed on time. Checked twice.</h3><p>Transcripts fact-checked, with every change tracked.</p></div>
+      <div class="mod"><span class="n">09 · PEER INTELLIGENCE</span><h3>Peers, decoded overnight.</h3><p>Peer results, calls and filings, summarised.</p></div>
+      <div class="mod"><span class="n">10 · DISCLOSURE DESK</span><h3>Every LODR deadline met.</h3><p>Intimations drafted; reminders until filed.</p></div>
+      <div class="mod"><span class="n">11 · CONSISTENCY CHECK</span><h3>One number, every document.</h3><p>Board deck, press release and speech, aligned.</p></div>
+      <div class="mod"><span class="n">12 · MARKET VIEW</span><h3>Your stock, in context.</h3><p>Price, volumes and index comparison since listing.</p></div>
+      <div class="mod"><span class="n">13 · DAILY DIGEST</span><h3>Your morning, on one page.</h3><p>News, filings and sentiment by 7:30 a.m.</p></div>
+      <div class="mod"><span class="n">14 · AI ASSISTANT</span><h3>Ask. Get answers with sources.</h3><p>Plain-English questions across every module.</p></div>
+      <div class="mod"><span class="n">SEE IT LIVE</span><h3>On your own data.</h3><p><a class="btn" href="#contact" style="margin-top:8px">Request a demo</a></p></div>
     </div>
     <p class="one">One connected record: information entered once can support analysis and follow-up across modules.</p>
   </div>
@@ -284,9 +296,11 @@ textarea{min-height:96px;resize:vertical}
       <p class="sub">Tell us about your company and which modules matter most. We will propose a pilot scope.</p>
       <p class="mail">hello@sarvanai.com</p>
     </div>
-    <form id="demo-form" name="demo" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="demo">
-      <p hidden><label>Leave blank <input name="bot-field"></label></p>
+    <form id="demo-form" name="demo" method="POST" action="https://api.web3forms.com/submit">
+      <input type="hidden" name="access_key" value="3c4992c0-715d-4dbc-955a-0c54b1bcc755">
+      <input type="hidden" name="subject" value="New demo request from sarvanai.com">
+      <input type="hidden" name="from_name" value="sarvanai.com">
+      <input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off">
       <div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-role">Role</label><input id="f-role" name="role" autocomplete="organization-title" placeholder="Head of IR, CFO…"></div>
       <div><label for="f-company">Company</label><input id="f-company" name="company" required autocomplete="organization"></div>
@@ -319,11 +333,11 @@ textarea{min-height:96px;resize:vertical}
   var f=document.getElementById('demo-form'),s=document.getElementById('form-status');
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var body=new URLSearchParams(new FormData(f)).toString();
     s.textContent='Sending…';
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
-      .then(function(r){ if(!r.ok) throw 0; f.reset(); s.textContent='Thank you. We will reply within two working days.'; })
-      .catch(function(){ s.textContent='The form is not connected in this preview. It goes live once the site is hosted with form handling.'; });
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j.success) throw 0; f.reset(); s.textContent='Thank you. We will reply within two working days.'; })
+      .catch(function(){ s.textContent='Sorry, that did not go through. Please email hello@sarvanai.com.'; });
   });
 })();
 </script>

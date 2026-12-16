@@ -21,7 +21,7 @@
   --r:22px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:0;scroll-snap-type:y proximity}
 body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
 p{margin:0}
@@ -204,7 +204,16 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @media (max-width:980px){.glider{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.glider{grid-template-columns:1fr}}
 
-.name{text-align:center;padding:140px 24px;overflow:hidden;position:relative}
+.name{text-align:center;padding:120px 24px;overflow:hidden;position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero,.name,#why,#board,#how,#ask,#pilot,#contact{scroll-snap-align:start}
+.sec{scroll-margin-top:0}
+.snav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+.snav a{position:relative;display:block;width:10px;height:10px;border-radius:50%;background:rgba(27,16,32,.2);transition:all .3s}
+.snav a.on{background:var(--coral);height:28px;border-radius:999px}
+.snav a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 12px var(--body);background:var(--ink);color:#fff;padding:5px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.snav a:hover span{opacity:1}
+.snav.dark a{background:rgba(255,255,255,.3)}.snav.dark a.on{background:var(--sun)}
+@media (max-width:860px){.snav{display:none}}
 .dev{font:800 clamp(120px,22vw,300px)/1.1 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
 .name p.big{font:400 clamp(26px,3.4vw,44px)/1.25 var(--serif);max-width:20em;margin:18px auto 0}
 .name .sub{margin:22px auto 0;text-align:center}
@@ -259,6 +268,10 @@ body.locked{overflow:hidden}
   <div class="dmark"><span class="dev" lang="sa">सर्व</span><span class="dname">Sarvan AI</span><span class="dtag">Finance busywork, automated.</span></div>
   <div class="skip">CLICK TO ENTER</div></div>
 <div class="prog" id="prog"></div>
+<nav class="snav" id="snav" aria-label="Sections">
+  <a href="#top"><span>Start</span></a><a href="#name"><span>Sarva</span></a><a href="#why"><span>Problem</span></a><a href="#board"><span>Automations</span></a>
+  <a href="#how"><span>How it works</span></a><a href="#ask"><span>Try it</span></a><a href="#pilot"><span>Pilot</span></a><a href="#contact"><span>Demo</span></a>
+</nav>
 
 <header class="nav">
   <div class="bar" id="navbar">
@@ -274,8 +287,8 @@ body.locked{overflow:hidden}
   </div>
 </header>
 
-<main id="top">
-<section class="hero">
+<main>
+<section class="hero" id="top">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
   <div class="wrap grid">
     <div>
@@ -303,6 +316,12 @@ body.locked{overflow:hidden}
 
 <div class="marq" aria-hidden="true"><div class="track" id="mq1"></div></div>
 <div class="marq two" aria-hidden="true"><div class="track" id="mq2"></div></div>
+
+<section class="name" id="name">
+  <span class="dev rv" lang="sa">सर्व</span>
+  <p class="big rv d1"><em>Sarva</em> is Sanskrit for “all” or “whole”: one intelligence that covers the whole finance function.</p>
+  <p class="sub rv d2">Automation for the whole finance function. Investor Relations is where we start, and where we delivered measured improvement in KPIs.</p>
+</section>
 
 <section class="sec" id="why">
   <div class="wrap">
@@ -381,11 +400,6 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<section class="name" id="name">
-  <span class="dev rv" lang="sa">सर्व</span>
-  <p class="big rv d1"><em>Sarva</em> is Sanskrit for “all” or “whole”: one intelligence that covers the whole finance function.</p>
-  <p class="sub rv d2">Automation for the whole finance function. Investor Relations is where we start, and where we delivered measured improvement in KPIs.</p>
-</section>
 
 <section class="sec contact" id="contact">
   <div class="blob b2" style="top:-120px"></div><div class="blob b1" style="top:auto;bottom:-200px;left:-100px"></div>
@@ -435,6 +449,9 @@ addEventListener('scroll',function(){
   nav.style.transform=(y>lastY&&y>400)?'translateY(-130%)':'none'; lastY=y;
 },{passive:true});
 
+var sn=document.getElementById('snav'),sl=[].slice.call(sn.querySelectorAll('a'));
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;sl.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===id)});sn.classList.toggle('dark',e.target.id==='board'||e.target.id==='contact')}})},{rootMargin:'-45% 0px -45% 0px'});
+sl.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 
 var words=['shareholding analysis','consensus tracking','peer monitoring','disclosure drafting','meeting minutes','investor targeting','earnings prep'],wi=0,rw=$('#rotw');

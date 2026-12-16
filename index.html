@@ -13,7 +13,7 @@
 :root{
   --cream:#FFF6EC; --paper:#FFFFFF; --ink:#1B1020; --muted:#6E5B68; --line:#EEDCCF;
   --saffron:#FF9F1C; --coral:#FF5A3C; --magenta:#E5337F; --plum:#4A1A4D; --plum2:#2A0F2C; --lime:#C6E83B; --sun:#FFD23F;
-  --grad:linear-gradient(110deg,var(--saffron),var(--coral) 45%,var(--magenta));
+  --grad:var(--coral);
   --display:'Bricolage Grotesque',system-ui,sans-serif;
   --serif:'Instrument Serif',Georgia,serif;
   --body:'Manrope',system-ui,sans-serif;
@@ -50,7 +50,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none;padding:0 12px}
 .nav .bar{pointer-events:auto;margin:0 auto;max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(255,246,236,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -18px rgba(74,26,77,.45);border:1px solid rgba(74,26,77,.08);transition:transform .35s}
 .brand{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--display);text-decoration:none;letter-spacing:-.03em}
-.logo{width:28px;height:28px;border-radius:9px;background:conic-gradient(from 210deg,var(--saffron),var(--coral),var(--magenta),var(--plum),var(--saffron));position:relative;animation:spin 12s linear infinite}
+.logo{width:28px;height:28px;border-radius:9px;background:var(--coral);position:relative;animation:spin 12s linear infinite}
 .logo::after{content:"";position:absolute;inset:7px;border-radius:4px;background:var(--cream)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
@@ -60,12 +60,12 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @media (max-width:860px){.nav ul{display:none}}
 
 .hero{position:relative;min-height:100vh;padding:150px 0 70px;overflow:hidden;isolation:isolate}
-.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;z-index:-2;animation:float 18s ease-in-out infinite;pointer-events:none}
+.blob{display:none;position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;z-index:-2;animation:float 18s ease-in-out infinite;pointer-events:none}
 .b1{width:520px;height:520px;background:var(--saffron);top:-120px;left:-120px}
 .b2{width:460px;height:460px;background:var(--magenta);top:120px;right:-140px;animation-delay:-6s}
 .b3{width:380px;height:380px;background:var(--sun);bottom:-140px;left:35%;animation-delay:-11s;opacity:.25}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.08)}66%{transform:translate(-40px,30px) scale(.95)}}
-.grain{position:absolute;inset:0;z-index:-1;opacity:.35;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain{display:none;position:absolute;inset:0;z-index:-1;opacity:.35;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);font-size:14px;font-weight:600}
 .pill b{padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;font:600 11px/1 var(--mono);letter-spacing:.08em}
@@ -150,9 +150,9 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .filters .ct{font:500 11px var(--mono);opacity:.6;margin-left:6px}
 .tiles{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
 .tile{--c:var(--coral);position:relative;border-radius:var(--r);padding:24px;min-height:220px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);overflow:hidden;isolation:isolate;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s}
-.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 38%,transparent),transparent 45%);opacity:0;transition:opacity .3s;z-index:-1}
+.tile::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--c) 18%,transparent);opacity:0;transition:opacity .3s;z-index:-1}
 .tile:hover::before{opacity:1}
-.tile.big{grid-column:span 2;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,transparent),rgba(255,255,255,.03))}
+.tile.big{grid-column:span 2;background:color-mix(in srgb,var(--c) 22%,transparent)}
 .tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:var(--ink);margin-bottom:18px;box-shadow:0 10px 24px -10px var(--c)}
 .tile .ic svg{width:24px;height:24px}
 .tile .nm{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,#fff)}
@@ -239,9 +239,9 @@ form .full{grid-column:1/-1}
 
 /* door intro */
 #door{position:fixed;inset:0;z-index:100;perspective:1800px;cursor:pointer;overflow:hidden}
-#door .dl,#door .dr{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(140% 90% at 100% 50%,#4A1A4D 0%,var(--plum2) 70%);transition:transform 1.25s cubic-bezier(.75,0,.2,1),filter 1.25s;will-change:transform}
+#door .dl,#door .dr{position:absolute;top:0;bottom:0;width:50.2%;background:var(--plum2);transition:transform 1.25s cubic-bezier(.75,0,.2,1),filter 1.25s;will-change:transform}
 #door .dl{left:0;transform-origin:left center}
-#door .dr{right:0;transform-origin:right center;background:radial-gradient(140% 90% at 0% 50%,#4A1A4D 0%,var(--plum2) 70%)}
+#door .dr{right:0;transform-origin:right center;background:var(--plum2)}
 #door .dl::after,#door .dr::after{display:none;content:"";position:absolute;top:0;bottom:0;width:90px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35))}
 #door .dl::after{right:0}#door .dr::after{left:0;transform:scaleX(-1)}
 #door .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--grad);opacity:0;box-shadow:0 0 40px 8px rgba(255,159,28,.55);transition:opacity .4s}
@@ -354,7 +354,7 @@ body.locked{overflow:hidden}
     <h2 class="rv d1">Set it up once. <em class="s g">It runs every day.</em></h2>
     <div class="flow" id="flow">
       <svg class="wire" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#FF9F1C"/><stop offset=".5" stop-color="#FF5A3C"/><stop offset="1" stop-color="#E5337F"/></linearGradient></defs>
+        <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#FF5A3C"/><stop offset="1" stop-color="#FF5A3C"/></linearGradient></defs>
         <path d="M60,20 C260,-10 340,50 600,20 S940,-10 1140,20"/>
       </svg>
       <div class="fstep rv"><div class="num">1</div><h3>Connect</h3><p>Plug in your files and public sources once. Updates flow in on their own.</p><ul><li>Registrar files</li><li>Exchange filings</li><li>Analyst reports</li><li>Meetings</li><li>News</li></ul></div>

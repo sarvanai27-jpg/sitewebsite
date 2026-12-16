@@ -225,10 +225,10 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @media (max-width:620px){.glider{grid-template-columns:1fr}}
 
 .name{text-align:center;padding:90px 24px 40px;overflow:hidden;position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.hero,.name,#why,#board,#how,#ask,#value,#contact{scroll-snap-align:start;scroll-snap-stop:always;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero,.name,#vs,#why,#board,#how,#ask,#value,#contact{scroll-snap-align:start;scroll-snap-stop:always;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 .sec{padding:92px 0 44px}
 .hero>.wrap,.sec>.wrap{width:100%}
-@media (max-height:680px),(max-width:860px){html{scroll-snap-type:y proximity}.hero,.name,#why,#board,#how,#ask,#value,#contact{min-height:0}}
+@media (max-height:680px),(max-width:860px){html{scroll-snap-type:y proximity}.hero,.name,#vs,#why,#board,#how,#ask,#value,#contact{min-height:0}}
 .sec{scroll-margin-top:0}
 .snav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
 .snav a{position:relative;display:block;width:10px;height:10px;border-radius:50%;background:rgba(27,16,32,.2);transition:all .3s}
@@ -372,6 +372,21 @@ body.locked{overflow:hidden}
 .eq i{width:4px;background:#fff;border-radius:2px;animation:eq 1s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.4s}.eq i:nth-child(4){animation-delay:-.6s}.eq i:nth-child(5){animation-delay:-.8s}
 @keyframes eq{0%,100%{height:4px}50%{height:18px}}
+
+/* vs chatbot */
+.vtab{display:grid;gap:8px;margin-top:26px}
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vg,.vs2{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:16px;font-size:15.5px;font-weight:600}
+.vg{background:#fff;border:1px dashed #D8BFB0;color:#8A7380}
+.vs2{background:var(--plum);color:#fff;transition:transform .3s}
+.vrow:hover .vs2{transform:translateX(4px)}
+.vhead .vg,.vhead .vs2{font:800 18px var(--display);letter-spacing:-.01em;padding:12px 20px}
+.vhead .vg{border-style:solid;color:var(--muted)}
+.vhead .vs2{background:var(--coral)}
+.x,.y{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--body)}
+.x{background:#F3E4DA;color:#A88C99}
+.y{background:var(--lime);color:var(--ink)}
+@media (max-width:700px){.vrow{grid-template-columns:1fr;gap:4px}.vhead{display:none}.vrow{margin-bottom:8px}}
 </style>
 </head>
 <body class="locked">
@@ -380,7 +395,7 @@ body.locked{overflow:hidden}
   <div class="skip">CLICK TO ENTER</div></div>
 <div class="prog" id="prog"></div>
 <nav class="snav" id="snav" aria-label="Sections">
-  <a href="#top"><span>Start</span></a><a href="#name"><span>Sarva</span></a><a href="#why"><span>Problem</span></a><a href="#board"><span>Automations</span></a>
+  <a href="#top"><span>Start</span></a><a href="#name"><span>Sarva</span></a><a href="#vs"><span>Why Sarvan</span></a><a href="#why"><span>Problem</span></a><a href="#board"><span>Automations</span></a>
   <a href="#how"><span>How it works</span></a><a href="#ask"><span>Try it</span></a><a href="#value"><span>Value</span></a><a href="#contact"><span>Demo</span></a>
 </nav>
 
@@ -388,6 +403,7 @@ body.locked{overflow:hidden}
   <div class="bar" id="navbar">
     <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Sarvan AI</a>
     <nav aria-label="Main"><ul>
+      <li><a href="#vs">Why Sarvan</a></li>
       <li><a href="#why">Problem</a></li>
       <li><a href="#board">Automations</a></li>
       <li><a href="#how">How it works</a></li>
@@ -431,9 +447,25 @@ body.locked{overflow:hidden}
   <p class="sub rv d2">Automation for the whole finance function. Investor Relations is where we start, and where we delivered measured improvement in KPIs.</p>
 </section>
 
+<section class="sec" id="vs">
+  <div class="wrap">
+    <span class="kicker rv">01 · Why Sarvan</span>
+    <h2 class="rv d1">Why not just use <em class="s g">a chatbot?</em></h2>
+    <p class="sub rv d2">General AI assistants like ChatGPT or Claude are brilliant at answering questions. Sarvan does the work before you ask.</p>
+    <div class="vtab">
+      <div class="vrow vhead rv"><div class="vg">A general AI assistant</div><div class="vs2">Sarvan AI</div></div>
+      <div class="vrow rv d0"><div class="vg"><span class="x">✕</span>You upload files into every chat.</div><div class="vs2"><span class="y">✓</span>Your data flows in on its own, every day.</div></div>
+      <div class="vrow rv d1"><div class="vg"><span class="x">✕</span>Starts from scratch each conversation.</div><div class="vs2"><span class="y">✓</span>Remembers every holder, meeting and filing in one record.</div></div>
+      <div class="vrow rv d2"><div class="vg"><span class="x">✕</span>Waits for you to ask.</div><div class="vs2"><span class="y">✓</span>Works on a schedule: digests, reminders and drafts, ready.</div></div>
+      <div class="vrow rv d3"><div class="vg"><span class="x">✕</span>You check the sources yourself.</div><div class="vs2"><span class="y">✓</span>Every number is linked back to where it came from.</div></div>
+      <div class="vrow rv d0"><div class="vg"><span class="x">✕</span>One person, one chat window.</div><div class="vs2"><span class="y">✓</span>Shared by the whole team, with access controls and an audit trail.</div></div>
+      <div class="vrow rv d1"><div class="vg"><span class="x">✕</span>Knows a little about everything.</div><div class="vs2"><span class="y">✓</span>Built for IR: BENPOS, LODR, consensus, peers.</div></div>
+    </div>
+  </div>
+</section>
 <section class="sec" id="why">
   <div class="wrap">
-    <span class="kicker rv">01 · The problem</span>
+    <span class="kicker rv">02 · The problem</span>
     <h2 class="rv d1">Your best people are doing <em class="s g">robot work.</em></h2>
     <p class="sub rv d2">Every week, finance teams collate files, re-key numbers and chase deadlines by hand. Here is what that looks like in IR, and what Sarvan takes off the table.</p>
     <div class="swaps">
@@ -448,7 +480,7 @@ body.locked{overflow:hidden}
 <section class="sec board" id="board">
   <div class="blob b1" style="left:auto;right:-160px"></div><div class="blob b2" style="right:auto;left:-180px;top:50%"></div>
   <div class="wrap">
-    <div class="bhead"><span class="kicker rv">02 · The fix</span>
+    <div class="bhead"><span class="kicker rv">03 · The fix</span>
     <h2 class="rv d1">14 IR workflows. <em class="s g">On autopilot.</em></h2>
     <p class="sub rv d2">Raw data goes in. Finished IR work comes out. Sarvan AI does the processing in between, automatically.</p></div>
     <div class="circuit rv d3" id="circuit">
@@ -465,7 +497,7 @@ body.locked{overflow:hidden}
 
 <section class="sec" id="how">
   <div class="wrap">
-    <span class="kicker rv">03 · How it works</span>
+    <span class="kicker rv">04 · How it works</span>
     <h2 class="rv d1">Set it up once. <em class="s g">It runs every day.</em></h2>
     <div class="clk rv d2" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#1B1020" stroke-width="3"/><line x1="50" y1="9" x2="50" y2="15" transform="rotate(0 50 50)" stroke="#1B1020" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(30 50 50)" stroke="#1B1020" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(60 50 50)" stroke="#1B1020" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="15" transform="rotate(90 50 50)" stroke="#1B1020" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(120 50 50)" stroke="#1B1020" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(150 50 50)" stroke="#1B1020" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="15" transform="rotate(180 50 50)" stroke="#1B1020" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(210 50 50)" stroke="#1B1020" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(240 50 50)" stroke="#1B1020" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="15" transform="rotate(270 50 50)" stroke="#1B1020" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(300 50 50)" stroke="#1B1020" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(330 50 50)" stroke="#1B1020" stroke-width="1.6" stroke-linecap="round"/>
       <line class="hh" x1="50" y1="50" x2="50" y2="30" stroke="#1B1020" stroke-width="5" stroke-linecap="round"/>
@@ -482,7 +514,7 @@ body.locked{overflow:hidden}
 <section class="sec" id="ask">
   <div class="wrap play">
     <div>
-      <span class="kicker rv">04 · See it work</span>
+      <span class="kicker rv">05 · See it work</span>
       <h2 class="rv d1">Ask. Get answers, <em class="s g">not spreadsheets.</em></h2>
       <p class="sub rv d2">Tap a question to see the kind of answer Sarvan gives.</p>
       <div class="prompts rv d3" id="prompts"></div>
@@ -499,7 +531,7 @@ body.locked{overflow:hidden}
 
 <section class="sec" id="value">
   <div class="wrap">
-    <span class="kicker rv">05 · Proven value</span>
+    <span class="kicker rv">06 · Proven value</span>
     <h2 class="rv d1">Measurable returns. <em class="s g">Proven automation.</em></h2>
     <p class="sub rv d2">Every workflow is benchmarked before we switch it on, so the value is visible, not assumed.</p>
     <div class="glider">

@@ -44,7 +44,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.blob,.chip,.logo,.swap.in .arw{animation:none!important}}
 
 .prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60}
 .nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none;padding:0 12px}
@@ -228,9 +228,35 @@ form .full{grid-column:1/-1}
 .status{grid-column:1/-1;min-height:1.4em;font-size:15px;color:var(--sun)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 38px 40px;font-size:14px;color:#C9AFC0;border-top:1px solid rgba(255,255,255,.1);margin-top:90px}
 @media (max-width:900px){.contact .grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.board,.contact{border-radius:28px;margin-left:8px;margin-right:8px}}
+
+/* door intro */
+#door{position:fixed;inset:0;z-index:100;perspective:1800px;cursor:pointer;overflow:hidden}
+#door .dl,#door .dr{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(120% 80% at 100% 50%,#5A1E5C 0%,var(--plum2) 60%,#170818 100%);transition:transform 1.25s cubic-bezier(.75,0,.2,1),filter 1.25s;will-change:transform}
+#door .dl{left:0;transform-origin:left center}
+#door .dr{right:0;transform-origin:right center;background:radial-gradient(120% 80% at 0% 50%,#5A1E5C 0%,var(--plum2) 60%,#170818 100%)}
+#door .dl::after,#door .dr::after{content:"";position:absolute;top:0;bottom:0;width:90px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35))}
+#door .dl::after{right:0}#door .dr::after{left:0;transform:scaleX(-1)}
+#door .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--grad);opacity:0;box-shadow:0 0 40px 8px rgba(255,159,28,.55);transition:opacity .4s}
+#door .dmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:2;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#door .dmark .dev{font-size:clamp(110px,20vw,260px);animation:breathe 1.4s ease-in-out both}
+#door .dname{font:800 22px var(--display);letter-spacing:.32em;text-transform:uppercase;color:#fff;opacity:0;animation:up .6s .35s forwards}
+#door .dtag{font:400 italic 22px var(--serif);color:#E9C9DA;opacity:0;animation:up .6s .55s forwards}
+#door .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:500 11px var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.4);z-index:2}
+@keyframes breathe{from{opacity:0;transform:scale(.86);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#door.go .seam{opacity:1}
+#door.go .dmark{opacity:0;transform:scale(1.15)}
+#door.go .skip{opacity:0}
+#door.open .dl{transform:rotateY(-92deg);filter:brightness(.6)}
+#door.open .dr{transform:rotateY(92deg);filter:brightness(.6)}
+#door.open .seam{opacity:0;transition-delay:.15s}
+body.locked{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="door" aria-hidden="true"><div class="dl"></div><div class="dr"></div><div class="seam"></div>
+  <div class="dmark"><span class="dev" lang="sa">सर्व</span><span class="dname">Sarvan AI</span><span class="dtag">Finance busywork, automated.</span></div>
+  <div class="skip">CLICK TO ENTER</div></div>
 <div class="prog" id="prog"></div>
 
 <header class="nav">
@@ -395,6 +421,12 @@ form .full{grid-column:1/-1}
 <script>
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+  var d=document.getElementById('door'),b=document.body,done=false;
+  function end(){if(done)return;done=true;d.classList.add('go');setTimeout(function(){d.classList.add('open')},380);setTimeout(function(){d.remove();b.classList.remove('locked')},1700)}
+  d.addEventListener('click',end);addEventListener('keydown',end,{once:true});
+  setTimeout(end,1700);
+})();
 var $=function(s,r){return (r||document).querySelector(s)};
 
 var prog=$('#prog'),nav=$('#navbar'),lastY=0;
@@ -409,8 +441,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 var words=['shareholding analysis','consensus tracking','peer monitoring','disclosure drafting','meeting minutes','investor targeting','earnings prep'],wi=0,rw=$('#rotw');
 function typeWord(){
   var w=words[wi=(wi+1)%words.length],i=rw.textContent.length;
-  if(RM){rw.textContent=w;return setTimeout(typeWord,2400)}
-  (function del(){ if(i>0){rw.textContent=rw.textContent.slice(0,--i);setTimeout(del,30)} else (function add(j){ rw.textContent=w.slice(0,j); if(j<w.length) setTimeout(function(){add(j+1)},55); else setTimeout(typeWord,2200)})(1) })();
+    (function del(){ if(i>0){rw.textContent=rw.textContent.slice(0,--i);setTimeout(del,30)} else (function add(j){ rw.textContent=w.slice(0,j); if(j<w.length) setTimeout(function(){add(j+1)},55); else setTimeout(typeWord,2200)})(1) })();
 }
 setTimeout(typeWord,2200);
 
@@ -423,7 +454,7 @@ var convo=[
 function bubble(box,cls,html){var d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;box.appendChild(d);return d}
 function answer(box,c,done){
   var t=bubble(box,'a','<span class="typing"><i></i><i></i><i></i></span>');
-  setTimeout(function(){t.innerHTML=c.a+'<div class="src">'+c.s.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>';done&&done()},RM?0:1100);
+  setTimeout(function(){t.innerHTML=c.a+'<div class="src">'+c.s.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>';done&&done()},1100);
 }
 var hc=$('#heroChat'),hi=0;
 function heroLoop(){

@@ -425,7 +425,7 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var d=document.getElementById('door'),b=document.body,done=false;
   function end(){if(done)return;done=true;d.classList.add('go');setTimeout(function(){d.classList.add('open')},380);setTimeout(function(){d.remove();b.classList.remove('locked')},1700)}
   d.addEventListener('click',end);addEventListener('keydown',end,{once:true});
-  setTimeout(end,1700);
+  setTimeout(end,5000);
 })();
 var $=function(s,r){return (r||document).querySelector(s)};
 

@@ -230,10 +230,10 @@ form .full{grid-column:1/-1}
 
 /* door intro */
 #door{position:fixed;inset:0;z-index:100;perspective:1800px;cursor:pointer;overflow:hidden}
-#door .dl,#door .dr{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(120% 80% at 100% 50%,#5A1E5C 0%,var(--plum2) 60%,#170818 100%);transition:transform 1.25s cubic-bezier(.75,0,.2,1),filter 1.25s;will-change:transform}
+#door .dl,#door .dr{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(140% 90% at 100% 50%,#4A1A4D 0%,var(--plum2) 70%);transition:transform 1.25s cubic-bezier(.75,0,.2,1),filter 1.25s;will-change:transform}
 #door .dl{left:0;transform-origin:left center}
-#door .dr{right:0;transform-origin:right center;background:radial-gradient(120% 80% at 0% 50%,#5A1E5C 0%,var(--plum2) 60%,#170818 100%)}
-#door .dl::after,#door .dr::after{content:"";position:absolute;top:0;bottom:0;width:90px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35))}
+#door .dr{right:0;transform-origin:right center;background:radial-gradient(140% 90% at 0% 50%,#4A1A4D 0%,var(--plum2) 70%)}
+#door .dl::after,#door .dr::after{display:none;content:"";position:absolute;top:0;bottom:0;width:90px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35))}
 #door .dl::after{right:0}#door .dr::after{left:0;transform:scaleX(-1)}
 #door .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--grad);opacity:0;box-shadow:0 0 40px 8px rgba(255,159,28,.55);transition:opacity .4s}
 #door .dmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:2;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
@@ -243,7 +243,9 @@ form .full{grid-column:1/-1}
 #door .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:500 11px var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.4);z-index:2}
 @keyframes breathe{from{opacity:0;transform:scale(.86);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#door.go .seam{opacity:1}
+#door{transition:opacity .7s ease}
+#door.fade{opacity:0;pointer-events:none}
+#door .seam{display:none}
 #door.go .dmark{opacity:0;transform:scale(1.15)}
 #door.go .skip{opacity:0}
 #door.open .dl{transform:rotateY(-92deg);filter:brightness(.6)}
@@ -253,7 +255,7 @@ body.locked{overflow:hidden}
 </style>
 </head>
 <body class="locked">
-<div id="door" aria-hidden="true"><div class="dl"></div><div class="dr"></div><div class="seam"></div>
+<div id="door" aria-hidden="true"><div class="dl"></div><div class="dr"></div>
   <div class="dmark"><span class="dev" lang="sa">सर्व</span><span class="dname">Sarvan AI</span><span class="dtag">Finance busywork, automated.</span></div>
   <div class="skip">CLICK TO ENTER</div></div>
 <div class="prog" id="prog"></div>
@@ -420,9 +422,9 @@ body.locked{overflow:hidden}
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function(){
   var d=document.getElementById('door'),b=document.body,done=false;
-  function end(){if(done)return;done=true;d.classList.add('go');setTimeout(function(){d.classList.add('open')},380);setTimeout(function(){d.remove();b.classList.remove('locked')},1700)}
+  function end(){if(done)return;done=true;d.classList.add('fade');b.classList.remove('locked');setTimeout(function(){d.remove()},800)}
   d.addEventListener('click',end);addEventListener('keydown',end,{once:true});
-  setTimeout(end,5000);
+  setTimeout(end,3000);
 })();
 var $=function(s,r){return (r||document).querySelector(s)};
 

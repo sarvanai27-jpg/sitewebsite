@@ -348,6 +348,30 @@ body.locked{overflow:hidden}
 .pins.l{left:-14px}.pins.r{right:-14px}
 .pins.l i,.pins.r i{width:14px;height:6px}
 @media (max-width:980px){.circuit{grid-template-columns:1fr;gap:40px;justify-items:center}.col{width:100%;max-width:420px}.wires{display:none}.chipw::before,.chipw::after{content:"↓";position:absolute;left:50%;transform:translateX(-50%);font:800 26px var(--display);color:var(--sun)}.chipw::before{top:-38px}.chipw::after{bottom:-40px}}
+
+/* fix section polish */
+.board{background-color:var(--plum2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E")}
+.bhead{text-align:center}
+.bhead .sub{margin:0 auto}
+.bhead .kicker{justify-content:center}
+.lab{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#3A1A40;border:1px solid #57295C;width:max-content}
+.outs .lab{justify-self:end}
+.io{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;position:relative}
+.io .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--ink)}
+.io .ico svg{width:18px;height:18px}
+.iin .ico{background:var(--saffron)}
+.iout .ico{background:var(--coral);color:#fff}
+.io .tk{width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--ink);font:800 12px var(--body);display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.iout.hit{border-color:var(--coral);background:#46193F;transform:translateX(4px)}
+.iout.hit .tk{transform:scale(1)}
+.iin.send{border-color:var(--saffron);background:#3D1C3A;transform:translateX(-4px)}
+.chipx{width:250px;height:250px}
+.ring{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:rot 3s linear infinite}
+.die{position:relative;z-index:1}
+.eq{display:flex;gap:4px;align-items:flex-end;height:18px;margin-top:4px}
+.eq i{width:4px;background:#fff;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.4s}.eq i:nth-child(4){animation-delay:-.6s}.eq i:nth-child(5){animation-delay:-.8s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
 </style>
 </head>
 <body class="locked">
@@ -424,15 +448,15 @@ body.locked{overflow:hidden}
 <section class="sec board" id="board">
   <div class="blob b1" style="left:auto;right:-160px"></div><div class="blob b2" style="right:auto;left:-180px;top:50%"></div>
   <div class="wrap">
-    <span class="kicker rv">02 · The fix</span>
+    <div class="bhead"><span class="kicker rv">02 · The fix</span>
     <h2 class="rv d1">14 IR workflows. <em class="s g">On autopilot.</em></h2>
-    <p class="sub rv d2">Raw data goes in. Finished IR work comes out. Sarvan AI sits in the middle and does the processing, automatically.</p>
+    <p class="sub rv d2">Raw data goes in. Finished IR work comes out. Sarvan AI does the processing in between, automatically.</p></div>
     <div class="circuit rv d3" id="circuit">
       <svg class="wires" id="wires" aria-hidden="true"></svg>
       <div class="col ins"><span class="lab">INPUT</span><div class="io iin"><b>Registrar files</b><small>weekly</small></div><div class="io iin"><b>Exchange filings</b><small>NSE</small></div><div class="io iin"><b>Analyst reports</b><small>PDF</small></div><div class="io iin"><b>Meetings & calls</b><small>calendar</small></div><div class="io iin"><b>News</b><small>every 15 min</small></div><div class="io iin"><b>Market data</b><small>daily</small></div></div>
       <div class="chipw"><div class="chipx" id="chipx">
         <div class="pins t"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins b"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins l"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins r"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="die"><span class="lg"></span><b>Sarvan AI</b></div>
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#3A1A40" stroke-width="3"/><circle class="arc" cx="100" cy="100" r="92" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linecap="round" stroke-dasharray="90 488"/></svg><div class="die"><span class="lg"></span><b>Sarvan AI</b><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></div>
       </div></div>
       <div class="col outs"><span class="lab">OUTPUT</span><div class="io iout"><b>Shareholding insights</b><small>who bought, who sold</small></div><div class="io iout"><b>Consensus & accuracy</b><small>every report checked</small></div><div class="io iout"><b>Minutes & transcripts</b><small>filed, fact-checked</small></div><div class="io iout"><b>Disclosure drafts</b><small>LODR, on time</small></div><div class="io iout"><b>Peer & market digest</b><small>by 7:30 a.m.</small></div><div class="io iout"><b>Answers in chat</b><small>with sources</small></div></div>
     </div>
@@ -623,6 +647,25 @@ function wires(){
   sv.innerHTML=h;
 }
 wires();
+
+(function(){
+  var ic={'Registrar files':'people','Exchange filings':'doc','Analyst reports':'table','Meetings & calls':'mic','News':'eye','Market data':'chart',
+   'Shareholding insights':'pulse','Consensus & accuracy':'check','Minutes & transcripts':'doc','Disclosure drafts':'bell','Peer & market digest':'sun','Answers in chat':'chat'};
+  document.querySelectorAll('#circuit .io').forEach(function(e){
+    var k=e.querySelector('b').textContent,t=document.createElement('span');t.className='ico';t.innerHTML='<svg viewBox="0 0 24 24">'+(I[ic[k]]||'')+'</svg>';
+    var txt=document.createElement('span');txt.appendChild(e.querySelector('b'));txt.appendChild(e.querySelector('small'));
+    e.innerHTML='';e.appendChild(t);e.appendChild(txt);
+    if(e.classList.contains('iout')){var tk=document.createElement('span');tk.className='tk';tk.textContent='✓';e.appendChild(tk)}else e.appendChild(document.createElement('span'));
+  });
+  var ins=[].slice.call(document.querySelectorAll('#circuit .iin')),outs=[].slice.call(document.querySelectorAll('#circuit .iout')),n=0;
+  setInterval(function(){
+    var a=ins[n%ins.length],b=outs[n%outs.length];
+    a.classList.add('send');setTimeout(function(){a.classList.remove('send')},700);
+    setTimeout(function(){b.classList.add('hit');setTimeout(function(){b.classList.remove('hit')},1500)},650);
+    n++;
+  },900);
+  setTimeout(wires,50);
+})();
 
 (function(){var st=[].slice.call(document.querySelectorAll('#flow .fstep')),i=0;
   function tick(){if(i===st.length){st.forEach(function(e){e.classList.remove('run','done')});i=0;return setTimeout(tick,700)}

@@ -59,7 +59,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .nav .btn{padding:11px 18px;font-size:14px}
 @media (max-width:860px){.nav ul{display:none}}
 
-.hero{position:relative;min-height:100vh;padding:100px 0 150px;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100vh;padding:100px 0 60px;overflow:hidden;isolation:isolate}
 .blob{display:none;position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;z-index:-2;animation:float 18s ease-in-out infinite;pointer-events:none}
 .b1{width:520px;height:520px;background:var(--saffron);top:-120px;left:-120px}
 .b2{width:460px;height:460px;background:var(--magenta);top:120px;right:-140px;animation-delay:-6s}
@@ -392,7 +392,6 @@ body.locked{overflow:hidden}
       </div>
     </div>
   </div>
-  <div class="marqs"><div class="marq" aria-hidden="true"><div class="track" id="mq1"></div></div><div class="marq two" aria-hidden="true"><div class="track" id="mq2"></div></div></div>
 </section>
 
 
@@ -627,9 +626,6 @@ addEventListener('load',function(){wires()});
 setTimeout(wires,1200);
 
 
-function fill(el,list){var h=list.map(function(x){return '<span>'+x+'</span>'}).join('');el.innerHTML=h+h}
-fill($('#mq1'),F.slice(0,7).map(function(f){return f[2]}));
-fill($('#mq2'),F.slice(7).map(function(f){return f[2]}));
 
 
 

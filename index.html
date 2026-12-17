@@ -407,6 +407,8 @@ body.locked{overflow:hidden}
 /* calm: fewer moving parts */
 .logo,.chip,.clk,.clk .mh,.clk .hh,.chipx,.ring,.eq i,.clock i,.swap.in .arw{animation:none!important}
 .eq i{height:12px}.eq i:nth-child(2n){height:7px}
+.vone{grid-template-columns:1fr 1fr;gap:12px}.vone .vrow{grid-template-columns:1fr}.vone .vs2{height:100%;padding:18px 22px}
+@media (max-width:700px){.vone{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="locked">
@@ -470,16 +472,15 @@ body.locked{overflow:hidden}
 <section class="sec" id="vs">
   <div class="wrap">
     <span class="kicker rv">01 · Why Sarvan</span>
-    <h2 class="rv d1">Why not just use <em class="s g">a chatbot?</em></h2>
-    <p class="sub rv d2">General AI assistants like ChatGPT or Claude are brilliant at answering questions. Sarvan does the work before you ask.</p>
-    <div class="vtab">
-      <div class="vrow vhead rv"><div class="vg">A general AI assistant</div><div class="vs2">Sarvan AI</div></div>
-      <div class="vrow rv d0"><div class="vg"><span class="x">✕</span>You upload files into every chat.</div><div class="vs2"><span class="y">✓</span>Your data flows in on its own, every day.</div></div>
-      <div class="vrow rv d1"><div class="vg"><span class="x">✕</span>Starts from scratch each conversation.</div><div class="vs2"><span class="y">✓</span>Remembers every holder, meeting and filing in one record.</div></div>
-      <div class="vrow rv d2"><div class="vg"><span class="x">✕</span>Waits for you to ask.</div><div class="vs2"><span class="y">✓</span>Works on a schedule: digests, reminders and drafts, ready.</div></div>
-      <div class="vrow rv d3"><div class="vg"><span class="x">✕</span>You check the sources yourself.</div><div class="vs2"><span class="y">✓</span>Every number is linked back to where it came from.</div></div>
-      <div class="vrow rv d0"><div class="vg"><span class="x">✕</span>One person, one chat window.</div><div class="vs2"><span class="y">✓</span>Shared by the whole team, with access controls and an audit trail.</div></div>
-      <div class="vrow rv d1"><div class="vg"><span class="x">✕</span>Knows a little about everything.</div><div class="vs2"><span class="y">✓</span>Built for IR: BENPOS, LODR, consensus, peers.</div></div>
+    <h2 class="rv d1">Why Sarvan? <em class="s g">It does the work.</em></h2>
+    <p class="sub rv d2">Less collating. More time with investors.</p>
+    <div class="vtab vone">
+      <div class="vrow rv d0"><div class="vs2"><span class="y">✓</span>Your data flows in on its own, every day.</div></div>
+      <div class="vrow rv d1"><div class="vs2"><span class="y">✓</span>Remembers every holder, meeting and filing in one record.</div></div>
+      <div class="vrow rv d2"><div class="vs2"><span class="y">✓</span>Works on a schedule: digests, reminders and drafts, ready.</div></div>
+      <div class="vrow rv d3"><div class="vs2"><span class="y">✓</span>Every number is linked back to where it came from.</div></div>
+      <div class="vrow rv d0"><div class="vs2"><span class="y">✓</span>Shared by the whole team, with access controls and an audit trail.</div></div>
+      <div class="vrow rv d1"><div class="vs2"><span class="y">✓</span>Built for IR: BENPOS, LODR, consensus, peers.</div></div>
     </div>
   </div>
 </section>
@@ -560,7 +561,7 @@ body.locked{overflow:hidden}
       <article class="slide s3 rv d2"><div><span class="wk">STEP 3 · AUTOMATE</span><h3>Switch it on</h3><p>Workflows go live with every output validated by your team.</p></div><span class="big">03</span></article>
       <article class="slide s4 rv d3"><div><span class="wk">STEP 4 · MEASURE</span><h3>Prove the return</h3><p>Hours saved, errors caught and turnaround time, tracked against the baseline.</p></div><span class="big">04</span></article>
       <article class="slide s5 rv d1"><div><span class="wk">WHAT WE MEASURE</span><h3>Returns</h3><ul><li>Time to prepare shareholding updates</li><li>Time to prepare for investor meetings</li><li>Accuracy and consistency of key information</li></ul></div></article>
-      <article class="slide s6 rv d2"><div><span class="wk">BUILT IN</span><h3>Trust &amp; control</h3><ul><li>Your data stays yours</li><li>Role-based access and confidentiality</li><li>Human review before anything goes out</li></ul></div></article>
+      <article class="slide s6 rv d2"><div><span class="wk">BUILT IN</span><h3>Trust &amp; control</h3><ul><li>Role-based access and confidentiality</li><li>Human review before anything goes out</li></ul></div></article>
     </div>
   </div>
 </section>

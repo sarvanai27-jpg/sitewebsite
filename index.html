@@ -84,7 +84,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);font-size:14px;font-weight:600}
 .pill b{padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;font:600 11px/1 var(--mono);letter-spacing:.08em}
-.hero h1{font-size:clamp(46px,6.4vw,92px);font-weight:800;margin:20px 0 18px}
+.hero h1{font-size:clamp(34px,4.6vw,60px);font-weight:800;margin:20px 0 18px}
 .hero h1 em.s{display:block;font-size:1.04em}
 .rot{font-size:20px;color:var(--muted);min-height:1.6em}
 .rot .w{color:var(--ink);font-weight:700;border-bottom:3px solid var(--sun)}
@@ -253,7 +253,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .hero,.name,#vs,#why,#board,#how,#ask,#value,#contact{scroll-snap-align:start;scroll-snap-stop:always;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 .sec{padding:92px 0 44px}
 .hero>.wrap,.sec>.wrap{width:100%}
-@media (max-height:680px),(max-width:860px){html{scroll-snap-type:none}.hero,.name,#vs,#why,#board,#how,#ask,#value,#contact{min-height:0}}
+@media (max-width:860px){html{scroll-snap-type:none}.hero,.name,#vs,#why,#board,#how,#ask,#value,#contact{min-height:0}}
 .sec{scroll-margin-top:0}
 .snav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
 .snav a{position:relative;display:block;width:10px;height:10px;border-radius:50%;background:rgba(30,30,30,.2);transition:all .3s}
@@ -500,7 +500,7 @@ body.locked{overflow:hidden}
   <div class="wrap">
     <span class="kicker rv">Why Sarvan</span>
     <h2 class="rv d1">Sarvan AI. <em class="s g">It does the work.</em></h2>
-    <p class="sub rv d2">Less collating, more bandwidth for investor interactions.</p>
+    <p class="sub rv d2">More bandwidth for investor interactions.</p>
     <div class="vtab vone">
       <div class="vrow rv d0"><div class="vs2"><span class="y">✓</span>Your data flows in on its own, every day.</div></div>
       <div class="vrow rv d1"><div class="vs2"><span class="y">✓</span>Remembers every holder, meeting and filing in one record.</div></div>
@@ -759,7 +759,20 @@ wires();
     if(i>0){st[i-1].classList.remove('run');st[i-1].classList.add('done')}
     st[i].classList.add('run');i++;setTimeout(i===st.length?function(){st[i-1].classList.remove('run');st[i-1].classList.add('done');setTimeout(tick,1800)}:tick,1600)}
   setTimeout(tick,800);})();
-addEventListener('resize',function(){wires()});
+function fit(){
+  var S=document.querySelectorAll('.hero,.name,#vs,#why,#board,#how,#ask,#value,#contact');
+  S.forEach(function(sec){var w=sec.querySelector(':scope > .wrap');if(w)w.style.zoom=''});
+  if(innerWidth<=860)return;
+  var vh=innerHeight;
+  S.forEach(function(sec){var w=sec.querySelector(':scope > .wrap');if(!w)return;
+    var H=sec.getBoundingClientRect().height,h=w.getBoundingClientRect().height;
+    if(H>vh+1){var z=(vh-(H-h))/h;w.style.zoom=Math.max(.55,Math.min(1,z)).toFixed(3)}});
+}
+addEventListener('resize',function(){fit();wires()});
+addEventListener('load',function(){fit();wires()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();wires()});
+fit();
+
 if(document.fonts)document.fonts.ready.then(function(){wires()});
 addEventListener('load',function(){wires()});
 setTimeout(wires,1200);

@@ -295,14 +295,15 @@ form .full{grid-column:1/-1}
 #door .dl::after,#door .dr::after{display:none;content:"";position:absolute;top:0;bottom:0;width:90px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35))}
 #door .dl::after{right:0}#door .dr::after{left:0;transform:scaleX(-1)}
 #door .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--grad);opacity:0;box-shadow:0 0 40px 8px rgba(215,38,61,.55);transition:opacity .4s}
-#door .dmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:2;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-#door .dmark .dev{font-size:clamp(110px,20vw,260px);animation:breathe .6s ease-out both}
-#door .dname{font:800 22px var(--display);letter-spacing:.32em;text-transform:uppercase;color:#fff;opacity:0;animation:up .4s .15s forwards}
-#door .dtag{font:400 italic 22px var(--serif);color:#D8D0C3;opacity:0;animation:up .4s .3s forwards}
+#door .dmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:2;transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,.84,.24,1);pointer-events:none}
+#door .dmark .dev{font-size:clamp(110px,20vw,260px);animation:breathe 1.3s cubic-bezier(.16,.84,.24,1) both}
+#door .dname{font:800 22px var(--display);letter-spacing:.32em;text-transform:uppercase;color:#fff;opacity:0;animation:up .9s .55s cubic-bezier(.16,.84,.24,1) forwards}
+#door .dtag{font:400 italic 22px var(--serif);color:#D8D0C3;opacity:0;animation:up .9s .8s cubic-bezier(.16,.84,.24,1) forwards}
 #door .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:500 11px var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.4);z-index:2}
 @keyframes breathe{from{opacity:0;transform:scale(.86);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#door{transition:opacity .4s ease}
+#door{transition:opacity 1s cubic-bezier(.4,0,.2,1) .15s}
+#door.fade .dmark{opacity:0;transform:scale(1.05)}
 #door.fade{opacity:0;pointer-events:none}
 #door .seam{display:none}
 #door.go .dmark{opacity:0;transform:scale(1.15)}
@@ -616,10 +617,10 @@ body.locked{overflow:hidden}
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function(){
   var d=document.getElementById('door'),b=document.body,done=false;
-  function end(){if(done)return;done=true;d.classList.add('fade');b.classList.remove('locked');setTimeout(function(){d.remove()},450)}
+  function end(){if(done)return;done=true;d.classList.add('fade');b.classList.remove('locked');setTimeout(function(){d.remove()},1250)}
   try{if(sessionStorage.getItem('sv-intro')){d.remove();b.classList.remove('locked');return}sessionStorage.setItem('sv-intro','1')}catch(e){}
   d.addEventListener('click',end);addEventListener('keydown',end,{once:true});
-  setTimeout(end,2600);
+  setTimeout(end,2900);
 })();
 var $=function(s,r){return (r||document).querySelector(s)};
 

@@ -206,7 +206,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .fstep .ok{position:absolute;top:22px;right:22px;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .fstep.done .ok{transform:scale(1)}
 .flow .arr2{position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);display:grid;place-items:center;font:800 13px var(--display);color:var(--coral);z-index:2}
-.clk{width:84px;height:84px;margin-top:6px;animation:clkbob 3s ease-in-out infinite}
+.hrow{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.hrow h2{margin-right:0}
+.clk{width:72px;height:72px;flex:none;animation:clkbob 3s ease-in-out infinite}
 .clk svg{width:100%;height:100%;overflow:visible}
 .clk .mh{transform-origin:50px 50px;animation:rot 2s linear infinite}
 .clk .hh{transform-origin:50px 50px;animation:rot 24s linear infinite}
@@ -531,11 +532,12 @@ body.locked{overflow:hidden}
 <section class="sec" id="how">
   <div class="wrap">
     <span class="kicker rv">How it works</span>
-    <h2 class="rv d1">Set it up once. <em class="s g">It runs every day.</em></h2>
+    <div class="hrow"><h2 class="rv d1">Set it up once. <em class="s g">It runs every day.</em></h2>
     <div class="clk rv d2" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#1E1E1E" stroke-width="3"/><line x1="50" y1="9" x2="50" y2="15" transform="rotate(0 50 50)" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(30 50 50)" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(60 50 50)" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="15" transform="rotate(90 50 50)" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(120 50 50)" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(150 50 50)" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="15" transform="rotate(180 50 50)" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(210 50 50)" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(240 50 50)" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="15" transform="rotate(270 50 50)" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(300 50 50)" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="12" transform="rotate(330 50 50)" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round"/>
       <line class="hh" x1="50" y1="50" x2="50" y2="30" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/>
       <line class="mh" x1="50" y1="50" x2="50" y2="17" stroke="#D7263D" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="50" cy="50" r="4.5" fill="#D7263D"/></svg></div>
+      <circle cx="50" cy="50" r="4.5" fill="#D7263D"/></svg></div></div>
+    <p class="sub rv d2">Agentic IR Workflows On Autopilot</p>
     <div class="flow" id="flow">
       <div class="fstep rv"><span class="ok">✓</span><div class="num">1</div><h3>Connect</h3><p>Plug in your files and public sources once. Updates flow in on their own.</p><ul><li>Raw shareholding data</li><li>Exchange filings</li><li>Analyst reports</li><li>Meetings</li><li>News</li></ul></div>
       <div class="fstep rv d1"><span class="ok">✓</span><div class="num">2</div><h3>Automate</h3><p>Sarvan reconciles, summarises and checks every figure. No manual steps.</p><ul><li>Reconcile</li><li>Summarise</li><li>Fact-check</li><li>Flag deadlines</li></ul></div>

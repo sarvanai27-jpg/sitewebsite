@@ -114,6 +114,15 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .typing i{width:6px;height:6px;border-radius:50%;background:#B5AFA5;animation:bob 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+.live{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;width:100%;animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.live>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;min-height:250px}
+.live h4{display:flex;align-items:center;gap:7px;margin:0 0 10px;font:600 11px var(--mono);letter-spacing:.08em;color:#B5AFA5;text-transform:uppercase}
+.live .rec{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:blink 1s infinite}
+.live .ln,.live li{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.live .ln{margin:0 0 8px}.live .ln b{color:var(--saffron);font-weight:700;margin-right:5px}
+.live h5{margin:0 0 4px;font:700 12px var(--body);color:#fff}.live ul{margin:0 0 10px;padding-left:16px}.live li{margin:0 0 4px}
+@keyframes blink{50%{opacity:.2}}
+@media (max-width:600px){.live{grid-template-columns:1fr}.live>div{min-height:0}}
 .mini{width:100%;border-collapse:collapse;margin-top:8px;font:400 12.5px var(--mono)}
 .mini td{padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
 .mini td:last-child{text-align:right}
@@ -649,12 +658,35 @@ function heroLoop(){
 }
 heroLoop();
 
+
+var liveQ='Transcribe an in-person meeting';
+var liveTx=[['IR','Thanks for coming in. Happy to walk you through the quarter.'],['Investor','How sustainable is the margin improvement?'],['CFO','Most of it comes from network efficiency. We expect it to hold.'],['Investor','When does capex peak?'],['CFO','Next year, then it tapers off.'],['Investor','Could you share the updated capex plan?']];
+var liveNotes={2:['s','Margin gains come from network efficiency; expected to hold.'],4:['s','Capex peaks next year, then tapers.'],5:['a','Send the updated capex plan to the investor.'],6:['a','Log the meeting on the investor timeline.']};
+var liveRun=0;
+function liveDemo(box){
+  var run=++liveRun;
+  var w=document.createElement('div');w.className='live';
+  w.innerHTML='<div><h4><span class="rec"></span>Live transcript</h4><div class="tx"></div></div><div><h4>Meeting notes</h4><h5>Summary</h5><ul class="ns"></ul><h5>Actionables</h5><ul class="na"></ul></div>';
+  box.appendChild(w);
+  var tx=w.querySelector('.tx'),i=0;
+  function add(ul,t){var li=document.createElement('li');li.textContent=t;w.querySelector(ul).appendChild(li)}
+  (function step(){
+    if(run!==liveRun)return;
+    if(i<liveTx.length){var d=document.createElement('p');d.className='ln';d.innerHTML='<b>'+liveTx[i][0]+':</b>';d.appendChild(document.createTextNode(liveTx[i][1]));tx.appendChild(d);i++;
+      var n=liveNotes[i];if(n)setTimeout(function(){if(run===liveRun)add(n[0]=='s'?'.ns':'.na',n[1])},600);
+      setTimeout(step,1500)}
+    else{w.querySelector('.rec').style.animation='none';w.querySelector('.rec').style.background='#8A847A'}
+  })();
+}
 var pc=$('#playChat'),pr=$('#prompts');
 convo.forEach(function(c){
   var b=document.createElement('button');b.type='button';b.textContent=c.q;b.setAttribute('aria-pressed','false');
-  b.onclick=function(){pr.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');pc.innerHTML='';bubble(pc,'u',c.q);setTimeout(function(){answer(pc,c)},350)};
+  b.onclick=function(){pr.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');liveRun++;pc.innerHTML='';bubble(pc,'u',c.q);setTimeout(function(){answer(pc,c)},350)};
   pr.appendChild(b);
 });
+(function(){var b=document.createElement('button');b.type='button';b.textContent=liveQ;b.setAttribute('aria-pressed','false');
+  b.onclick=function(){pr.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');pc.innerHTML='';bubble(pc,'u',liveQ);setTimeout(function(){liveDemo(pc)},350)};
+  pr.appendChild(b);})();
 bubble(pc,'a','Hi! Pick a question and I will answer it with sample data.');
 
 var I={

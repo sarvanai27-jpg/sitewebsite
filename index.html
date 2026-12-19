@@ -475,7 +475,7 @@ body.locked{overflow:hidden}
         <div class="pins t"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins b"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins l"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins r"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#33322F" stroke-width="3"/><circle class="arc" cx="100" cy="100" r="92" fill="none" stroke="#C9B98F" stroke-width="3" stroke-linecap="round" stroke-dasharray="90 488"/></svg><div class="die"><b>Sarvan AI</b></div>
       </div></div>
-      <div class="col outs"><span class="lab">OUTPUT</span><div class="io iout"><b>Shareholding insights</b><small>Key movements</small></div><div class="io iout"><b>Meeting intelligence</b><small>Live transcription, analysis and actionables</small></div><div class="io iout"><b>Consensus estimates</b><small>Analysis and tracking</small></div><div class="io iout"><b>Disclosure drafts</b><small>LODR, on time</small></div><div class="io iout"><b>Peer & market digest</b><small>by 7:30 a.m.</small></div><div class="io iout"><b>Answers in chat</b><small>with sources</small></div></div>
+      <div class="col outs"><span class="lab">OUTPUT</span><div class="io iout"><b>Shareholding insights</b><small>Key movements</small></div><div class="io iout"><b>Meeting intelligence</b><small>Live transcription, analysis and actionables</small></div><div class="io iout"><b>Consensus estimates</b><small>Analysis and tracking</small></div><div class="io iout"><b>Disclosure and alerts</b><small>LODR, on time</small></div><div class="io iout"><b>Peer & market digest</b><small>by 7:30 a.m.</small></div><div class="io iout"><b>Answers in chat</b><small>with sources</small></div></div>
     </div>
   </div>
 </section>
@@ -703,7 +703,7 @@ wires();
 
 (function(){
   var ic={'Raw shareholding data':'people','Exchange filings':'doc','Analyst reports':'table','Meeting notes':'mic','Peer data':'eye','News & market':'chart',
-   'Shareholding insights':'pulse','Consensus estimates':'check','Meeting intelligence':'mic','Disclosure drafts':'bell','Peer & market digest':'sun','Answers in chat':'chat'};
+   'Shareholding insights':'pulse','Consensus estimates':'check','Meeting intelligence':'mic','Disclosure and alerts':'bell','Peer & market digest':'sun','Answers in chat':'chat'};
   document.querySelectorAll('#circuit .io').forEach(function(e){
     var k=e.querySelector('b').textContent,t=document.createElement('span');t.className='ico';t.innerHTML='<svg viewBox="0 0 24 24">'+(I[ic[k]]||'')+'</svg>';
     var txt=document.createElement('span');txt.appendChild(e.querySelector('b'));txt.appendChild(e.querySelector('small'));

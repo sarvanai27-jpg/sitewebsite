@@ -781,6 +781,41 @@ function fit(){
     var H=sec.getBoundingClientRect().height,h=w.getBoundingClientRect().height;
     if(H>vh+1){var z=(vh-(H-h))/h;w.style.zoom=Math.max(.55,Math.min(1,z)).toFixed(3)}});
 }
+
+/* smooth slide-to-slide glide on desktop */
+(function(){
+  var SEL='#board,.hero,.name,#vs,#why,#how,#ask,#value,#contact',busy=false,acc=0,last=0;
+  function on(){return innerWidth>860}
+  function secs(){return Array.prototype.slice.call(document.querySelectorAll(SEL)).sort(function(a,b){return a.offsetTop-b.offsetTop})}
+  function cur(S){var y=scrollY,best=0,d=1e9;S.forEach(function(x,i){var t=Math.abs(x.offsetTop-y);if(t<d){d=t;best=i}});return best}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function glide(to){
+    var from=scrollY,dist=to-from,T=900,t0=null;if(Math.abs(dist)<2)return;
+    busy=true;document.documentElement.style.scrollSnapType='none';document.documentElement.style.scrollBehavior='auto';
+    function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/T);scrollTo(0,from+dist*ease(p));
+      if(p<1)requestAnimationFrame(step);else setTimeout(function(){busy=false},380)}
+    requestAnimationFrame(step);
+  }
+  function go(dir){var S=secs(),i=cur(S),j=Math.max(0,Math.min(S.length-1,i+dir));if(j!==i)glide(S[j].offsetTop)}
+  addEventListener('wheel',function(e){
+    if(!on()||e.ctrlKey)return;
+    e.preventDefault();
+    if(busy)return;
+    var now=Date.now();if(now-last>250)acc=0;last=now;acc+=e.deltaY;
+    if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0}
+  },{passive:false});
+  addEventListener('keydown',function(e){
+    if(!on()||/INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target||{}).tagName||''))return;
+    var k=e.key,dir=(k==='PageDown'||k==='ArrowDown'||(k===' '&&!e.shiftKey))?1:(k==='PageUp'||k==='ArrowUp'||(k===' '&&e.shiftKey))?-1:0;
+    if(!dir)return;e.preventDefault();if(!busy)go(dir);
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||!on())return;
+    var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();glide(t.offsetTop);
+  });
+  function apply(){document.documentElement.style.scrollSnapType=on()?'none':''}
+  apply();addEventListener('resize',apply);
+})();
 addEventListener('resize',function(){fit();wires()});
 addEventListener('load',function(){fit();wires()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();wires()});

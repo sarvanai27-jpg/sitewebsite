@@ -7,7 +7,7 @@
   var END = [
     { label: 'Book a demo', next: '@demo' },
     { label: 'Ask something else', next: '@other' },
-    { label: 'Main menu', next: 'start' }
+    { label: '⌂ Home', next: 'start' }
   ];
   function leaf(text) { return { text: text, options: END }; }
 
@@ -235,10 +235,13 @@
   function go(id, label) {
     if (label && id !== 'start') path.push(label);
     if (id === 'start') path = [];
+    if (id === '@home') { form.classList.remove('on'); step = null; flow = null; id = 'start'; path = []; }
     if (id === '@demo') return startForm('demo');
     if (id === '@other') return startForm('other');
     var n = T[id] || T.start;
-    typing(function () { say(n.text); options(n.options); });
+    var ops = n.options.slice();
+    if (id !== 'start' && !ops.some(function (o) { return o.next === 'start' && o.label !== 'Back'; })) ops.push({ label: '⌂ Home', next: 'start' });
+    typing(function () { say(n.text); options(ops); });
   }
 
   /* ---------- Lead capture ---------- */
@@ -262,7 +265,7 @@
     var q = FLOWS[flow][fi];
     typing(function () {
       say(q.ask);
-      if (q.optional) options([{ label: 'Skip', next: '@skip' }]);
+      options(q.optional ? [{ label: 'Skip', next: '@skip' }, { label: '⌂ Home', next: '@home' }] : [{ label: '⌂ Home', next: '@home' }]);
       step = q; input.type = q.type || 'text'; input.value = ''; input.placeholder = q.optional ? 'Type or skip' : 'Type here…';
       form.classList.add('on'); scroll(); input.focus({ preventScroll: true });
     });
@@ -302,9 +305,9 @@
         if (j && j.success) {
           say(lead.kind === 'demo' ? 'Thanks, ' + (lead.name || '') + '! We will reach out within one working day to set up your demo.' : 'Thanks! We have your question and will reply by email soon.');
         } else { fail(); }
-        options([{ label: 'Main menu', next: 'start' }]);
+        options([{ label: '⌂ Home', next: 'start' }]);
       })
-      .catch(function () { sending.remove(); fail(); options([{ label: 'Main menu', next: 'start' }]); });
+      .catch(function () { sending.remove(); fail(); options([{ label: '⌂ Home', next: 'start' }]); });
   }
   function fail() { say('Something went wrong sending that. Please email us at hello@sarvanai.com.'); }
 

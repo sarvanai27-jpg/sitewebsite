@@ -264,7 +264,7 @@
       say(q.ask);
       if (q.optional) options([{ label: 'Skip', next: '@skip' }]);
       step = q; input.type = q.type || 'text'; input.value = ''; input.placeholder = q.optional ? 'Type or skip' : 'Type here…';
-      form.classList.add('on'); input.focus();
+      form.classList.add('on'); scroll(); input.focus({ preventScroll: true });
     });
   }
   function valid(q, v) {

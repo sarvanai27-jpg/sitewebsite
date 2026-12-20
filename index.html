@@ -74,8 +74,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .logo::after{content:"";position:absolute;inset:7px;border-radius:4px;background:var(--cream)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.nav ul a{display:block;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
-.nav ul a:hover{background:rgba(165,28,48,.09);color:var(--ink)}
+.nav ul a{display:block;padding:9px 12px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
+.nav ul a:hover,.nav ul a.on{background:rgba(165,28,48,.09);color:var(--ink)}
 .nav .btn{padding:11px 18px;font-size:14px}
 @media (max-width:860px){.nav ul{display:none}}
 
@@ -433,7 +433,7 @@ body.locked{overflow:hidden}
   <div class="skip">CLICK TO ENTER</div></div>
 <div class="prog" id="prog"></div>
 <nav class="snav" id="snav" aria-label="Sections">
-  <a href="#board"><span>Automations</span></a><a href="#top"><span>Start</span></a><a href="#name"><span>Sarva</span></a><a href="#vs"><span>Why Sarvan</span></a><a href="#why"><span>Problem</span></a>
+  <a href="#board"><span>Automations</span></a><a href="#top"><span>Overview</span></a><a href="#name"><span>Sarva</span></a><a href="#vs"><span>Why Sarvan</span></a><a href="#why"><span>Problem</span></a>
   <a href="#how"><span>How it works</span></a><a href="#ask"><span>Try it</span></a><a href="#value"><span>Value</span></a><a href="#contact"><span>Demo</span></a>
 </nav>
 
@@ -442,6 +442,8 @@ body.locked{overflow:hidden}
     <a class="brand" href="#board"><img src="/logo.png" alt="Sarvan AI" style="height:28px;width:auto;display:block"></a>
     <nav aria-label="Main"><ul>
       <li><a href="#board">Automations</a></li>
+      <li><a href="#top">Overview</a></li>
+      <li><a href="#name">Sarva</a></li>
       <li><a href="#vs">Why Sarvan</a></li>
       <li><a href="#why">Problem</a></li>
       <li><a href="#how">How it works</a></li>
@@ -634,7 +636,7 @@ addEventListener('scroll',function(){
   prog.style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';
 },{passive:true});
 
-var sn=document.getElementById('snav'),sl=[].slice.call(sn.querySelectorAll('a'));
+var sn=document.getElementById('snav'),sl=[].slice.call(sn.querySelectorAll('a')).concat([].slice.call(document.querySelectorAll('.nav ul a')));
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;sl.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===id)});sn.classList.toggle('dark',e.target.id==='board'||e.target.id==='contact')}})},{rootMargin:'-45% 0px -45% 0px'});
 sl.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});

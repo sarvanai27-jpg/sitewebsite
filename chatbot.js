@@ -171,6 +171,12 @@
     setup_it: leaf('We keep it light. Most of the setup is on our side, and we walk your IT team through access and security.')
   };
 
+  // Live content comes from chatbot-tree.json (edited with the flow editor); the tree above is the fallback.
+  fetch('/chatbot-tree.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.start) T = j; })
+    .catch(function () {});
+
   /* ---------- Styles ---------- */
   var css = '' +
     '#sv-chat-btn{position:fixed;right:22px;bottom:22px;z-index:9000;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:#D7263D;box-shadow:0 10px 28px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;transition:transform .2s}' +

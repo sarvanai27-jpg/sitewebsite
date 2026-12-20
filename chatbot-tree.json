@@ -1,0 +1,692 @@
+{
+  "start": {
+    "text": "Hi, I’m the Sarvan assistant. What would you like to know?",
+    "options": [
+      {
+        "label": "What does Sarvan do?",
+        "next": "what"
+      },
+      {
+        "label": "What can it automate?",
+        "next": "auto"
+      },
+      {
+        "label": "Data & security",
+        "next": "sec"
+      },
+      {
+        "label": "Pricing",
+        "next": "price"
+      },
+      {
+        "label": "Setup & timeline",
+        "next": "setup"
+      },
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Other",
+        "next": "@other"
+      }
+    ]
+  },
+  "what": {
+    "text": "Sarvan AI automates Investor Relations busywork: shareholding analysis, meeting notes, analyst tracking, peer intelligence and disclosure prep. It runs every day, and every number links back to its source.",
+    "options": [
+      {
+        "label": "Who is it for?",
+        "next": "what_who"
+      },
+      {
+        "label": "How is it different from a CRM?",
+        "next": "what_crm"
+      },
+      {
+        "label": "Does it replace my team?",
+        "next": "what_team"
+      },
+      {
+        "label": "Back",
+        "next": "start"
+      }
+    ]
+  },
+  "what_who": {
+    "text": "IR teams at listed companies, along with the CFO office and company secretarial teams who work with them.",
+    "options": [
+      {
+        "label": "Does it suit small and mid caps?",
+        "next": "what_who_size"
+      },
+      {
+        "label": "Which exchanges and rules?",
+        "next": "what_who_ex"
+      },
+      {
+        "label": "Back",
+        "next": "what"
+      }
+    ]
+  },
+  "what_who_size": {
+    "text": "Yes. Smaller IR teams often gain the most, because one or two people cover shareholding, meetings, analysts and filings. Sarvan takes the repeat work off their plate.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "what_who_ex": {
+    "text": "Sarvan is built for Indian listed companies: NSE and BSE filings, SEBI LODR timelines, weekly BENPOS data and broker consensus.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "what_crm": {
+    "text": "A CRM stores contacts. Sarvan does the work: it reconciles shareholding, drafts meeting notes, tracks consensus and ranks investors to target.",
+    "options": [
+      {
+        "label": "Can it work with our CRM?",
+        "next": "what_crm_int"
+      },
+      {
+        "label": "How does investor targeting work?",
+        "next": "what_crm_tgt"
+      },
+      {
+        "label": "Back",
+        "next": "what"
+      }
+    ]
+  },
+  "what_crm_int": {
+    "text": "We can bring in your existing contacts and history from your CRM or spreadsheets during setup. Tell us which tool you use and we will confirm how.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "what_crm_tgt": {
+    "text": "Sarvan watches which funds are buying your peers and sector, and ranks them as outreach targets, along with the history of past meetings.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "what_team": {
+    "text": "No. It removes the collating and checking, so your team spends more time with investors. Nothing goes out without a human review.",
+    "options": [
+      {
+        "label": "How does review work?",
+        "next": "what_team_rev"
+      },
+      {
+        "label": "How much time does it save?",
+        "next": "what_team_time"
+      },
+      {
+        "label": "Back",
+        "next": "what"
+      }
+    ]
+  },
+  "what_team_rev": {
+    "text": "Sarvan prepares drafts, summaries and checks. Your team reviews and approves them before anything is shared or filed.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "what_team_time": {
+    "text": "We measure it for you. During discovery we set a baseline for tasks like shareholding updates and meeting prep, then track hours saved against it.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto": {
+    "text": "Pick an area:",
+    "options": [
+      {
+        "label": "Shareholding",
+        "next": "auto_sh"
+      },
+      {
+        "label": "Investor meetings",
+        "next": "auto_mt"
+      },
+      {
+        "label": "Analysts & consensus",
+        "next": "auto_an"
+      },
+      {
+        "label": "Disclosures & filings",
+        "next": "auto_ds"
+      },
+      {
+        "label": "Peers & news",
+        "next": "auto_pr"
+      },
+      {
+        "label": "Back",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_sh": {
+    "text": "Weekly shareholding is reconciled automatically: who bought, who sold, category trends and the top movers, explained in plain English.",
+    "options": [
+      {
+        "label": "What data do you need?",
+        "next": "auto_sh_data"
+      },
+      {
+        "label": "How often does it update?",
+        "next": "auto_sh_freq"
+      },
+      {
+        "label": "Back",
+        "next": "auto"
+      }
+    ]
+  },
+  "auto_sh_data": {
+    "text": "Your weekly BENPOS files from your registrar (RTA). Public exchange data is added on its own.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_sh_freq": {
+    "text": "Every time a new BENPOS file arrives, usually weekly. A daily digest lands in your inbox by 7:30 a.m.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_mt": {
+    "text": "Meeting notes are made on the go: transcribed, summarised and turned into action items, then linked to the investor’s record.",
+    "options": [
+      {
+        "label": "Which meeting types?",
+        "next": "auto_mt_types"
+      },
+      {
+        "label": "What happens after a meeting?",
+        "next": "auto_mt_after"
+      },
+      {
+        "label": "Back",
+        "next": "auto"
+      }
+    ]
+  },
+  "auto_mt_types": {
+    "text": "One-on-ones, group meetings, conferences and earnings calls. Tell us how your meetings usually happen and we will show it in the demo.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_mt_after": {
+    "text": "You get a summary, action items and follow-ups. Sarvan also tracks whether that investor bought or sold in the weeks after.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_an": {
+    "text": "Analyst reports are read for you, and consensus estimates are tracked as they change.",
+    "options": [
+      {
+        "label": "Can we see estimate changes?",
+        "next": "auto_an_chg"
+      },
+      {
+        "label": "How do reports come in?",
+        "next": "auto_an_in"
+      },
+      {
+        "label": "Back",
+        "next": "auto"
+      }
+    ]
+  },
+  "auto_an_chg": {
+    "text": "Yes. Sarvan shows how consensus moved, which analyst changed their view and why, from their own reports.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_an_in": {
+    "text": "Reports can be forwarded from your inbox or uploaded. Sarvan picks out the key numbers and views.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_ds": {
+    "text": "Deadlines are flagged and drafts prepared. Your board deck, press release and speech are checked against one record, so the numbers match everywhere.",
+    "options": [
+      {
+        "label": "Do you file for us?",
+        "next": "auto_ds_file"
+      },
+      {
+        "label": "Which rules does it follow?",
+        "next": "auto_ds_rules"
+      },
+      {
+        "label": "Back",
+        "next": "auto"
+      }
+    ]
+  },
+  "auto_ds_file": {
+    "text": "No. Sarvan prepares drafts and reminders only. Your team reviews and files them.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_ds_rules": {
+    "text": "SEBI LODR timelines for exchange intimations, with NSE and BSE filings tracked alongside.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_pr": {
+    "text": "Peer results, calls and filings are summarised before your morning starts, along with a daily news digest.",
+    "options": [
+      {
+        "label": "Can we pick our peers?",
+        "next": "auto_pr_pick"
+      },
+      {
+        "label": "Do we get alerts?",
+        "next": "auto_pr_alert"
+      },
+      {
+        "label": "Back",
+        "next": "auto"
+      }
+    ]
+  },
+  "auto_pr_pick": {
+    "text": "Yes. You choose the peer set, and it can change any time.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "auto_pr_alert": {
+    "text": "Yes. You get alerts on peer results, filings and big moves, plus the morning digest.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "sec": {
+    "text": "Built for confidential IR data: role-based access, an audit trail and human review before anything goes out.",
+    "options": [
+      {
+        "label": "Who can see our data?",
+        "next": "sec_who"
+      },
+      {
+        "label": "Where is data stored?",
+        "next": "sec_where"
+      },
+      {
+        "label": "How do you use our data?",
+        "next": "sec_use"
+      },
+      {
+        "label": "Back",
+        "next": "start"
+      }
+    ]
+  },
+  "sec_who": {
+    "text": "Only the people you give access to, by role. Every action is logged.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "sec_where": {
+    "text": "We agree on hosting and retention with each client to fit their policies. We cover the details in a security review call.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "sec_use": {
+    "text": "Your data is used only to run your workflows. Ask us for our data-handling note and we will send it across.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "price": {
+    "text": "Pricing depends on which workflows you switch on and the size of your team. We share a quote after a short discovery call.",
+    "options": [
+      {
+        "label": "Can we start small?",
+        "next": "price_pilot"
+      },
+      {
+        "label": "What affects the price?",
+        "next": "price_drv"
+      },
+      {
+        "label": "Get a quote",
+        "next": "@demo"
+      },
+      {
+        "label": "Back",
+        "next": "start"
+      }
+    ]
+  },
+  "price_pilot": {
+    "text": "Yes. Most teams start with one workflow, see the return, then add more.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "price_drv": {
+    "text": "The number of workflows, users and data sources. We keep it simple and agree it upfront.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "setup": {
+    "text": "Set it up once and it runs every day. The steps: discover, connect, automate, measure.",
+    "options": [
+      {
+        "label": "What do you need from us?",
+        "next": "setup_need"
+      },
+      {
+        "label": "How long does it take?",
+        "next": "setup_time"
+      },
+      {
+        "label": "Does our IT team need to help?",
+        "next": "setup_it"
+      },
+      {
+        "label": "Back",
+        "next": "start"
+      }
+    ]
+  },
+  "setup_need": {
+    "text": "A point person, plus access to your files: BENPOS, meeting notes and analyst reports. We handle the rest.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "setup_time": {
+    "text": "It depends on the workflows you choose. We give a clear timeline after the discovery call.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  },
+  "setup_it": {
+    "text": "We keep it light. Most of the setup is on our side, and we walk your IT team through access and security.",
+    "options": [
+      {
+        "label": "Book a demo",
+        "next": "@demo"
+      },
+      {
+        "label": "Ask something else",
+        "next": "@other"
+      },
+      {
+        "label": "⌂ Home",
+        "next": "start"
+      }
+    ]
+  }
+}

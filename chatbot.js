@@ -196,7 +196,9 @@
     '#sv-chat .hd{background:#1A1918;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}' +
     '#sv-chat .hd .av{width:32px;height:32px;border-radius:50%;background:#D7263D;display:flex;align-items:center;justify-content:center}#sv-chat .hd .av img{width:20px;height:20px}' +
     '#sv-chat .hd b{display:block;font-size:14px}#sv-chat .hd small{font-size:11.5px;color:#B5AFA5}' +
-    '#sv-chat .hd button{margin-left:auto;background:none;border:0;color:#B5AFA5;font-size:12px;cursor:pointer}' +
+    '#sv-chat .hd button{background:none;border:0;color:#B5AFA5;font-size:12px;cursor:pointer}#sv-chat .hd button:hover{color:#fff}' +
+    '#sv-chat .hd [data-restart]{margin-left:auto}' +
+    '#sv-chat .hd .min{width:28px;height:28px;border-radius:8px;font-size:20px;line-height:1;display:flex;align-items:flex-start;justify-content:center;padding-top:2px}#sv-chat .hd .min:hover{background:rgba(255,255,255,.12)}' +
     '#sv-chat .bd{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}' +
     '#sv-chat .m{max-width:84%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap}' +
     '#sv-chat .m.b{background:#fff;color:#1E1E1E;border:1px solid #E6E0D6;align-self:flex-start;border-bottom-left-radius:4px}' +
@@ -219,7 +221,7 @@
   var tip = document.createElement('div'); tip.id = 'sv-chat-tip'; tip.innerHTML = '<b>Have a question about Sarvan?</b><span>Get instant answers or book a demo</span><button type="button" class="cl" aria-label="Dismiss">×</button>';
   var box = document.createElement('div'); box.id = 'sv-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Sarvan assistant');
   box.innerHTML =
-    '<div class="hd"><span class="av"><img src="' + LOGO + '" alt=""></span><div><b>Sarvan AI</b><small>Usually replies within a day</small></div><button type="button" data-restart>Start over</button></div>' +
+    '<div class="hd"><span class="av"><img src="' + LOGO + '" alt=""></span><div><b>Sarvan AI</b><small>Usually replies within a day</small></div><button type="button" data-restart>Start over</button><button type="button" class="min" data-min aria-label="Minimise chat" title="Minimise">&#8211;</button></div>' +
     '<div class="bd"></div>' +
     '<form class="ft"><input type="text" autocomplete="off"><button type="submit">Send</button></form>';
   document.body.appendChild(box); document.body.appendChild(btn); document.body.appendChild(tip);
@@ -338,6 +340,7 @@
     if (open && !started) { started = true; go('start'); }
   }
   btn.addEventListener('click', toggle);
+  box.querySelector('[data-min]').addEventListener('click', function () { if (box.classList.contains('open')) toggle(); });
   box.querySelector('[data-restart]').addEventListener('click', function () {
     body.innerHTML = ''; form.classList.remove('on'); step = null; flow = null; go('start');
   });

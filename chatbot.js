@@ -176,7 +176,15 @@
     '#sv-chat-btn{position:fixed;right:22px;bottom:22px;z-index:9000;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:#D7263D;box-shadow:0 10px 28px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;transition:transform .2s}' +
     '#sv-chat-btn:hover{transform:scale(1.07)}#sv-chat-btn img{width:34px;height:34px}' +
     '#sv-chat-btn .x{color:#fff;font:600 26px/1 system-ui,sans-serif}' +
-    '#sv-chat-tip{position:fixed;right:92px;bottom:36px;z-index:9000;background:#fff;color:#1E1E1E;font:500 13px system-ui,sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 8px 24px -10px rgba(0,0,0,.4);white-space:nowrap}' +
+    '#sv-chat-tip{position:fixed;right:94px;bottom:26px;z-index:9000;background:#fff;color:#1E1E1E;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:12px 34px 12px 14px;border-radius:14px;border-left:4px solid #D7263D;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);cursor:pointer;max-width:250px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}' +
+    '#sv-chat-tip.show{opacity:1;transform:none;animation:svnudge 3.2s ease-in-out 1s infinite}' +
+    '#sv-chat-tip b{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px}#sv-chat-tip span{font-size:12.5px;color:#6B665E}' +
+    '#sv-chat-tip:after{content:"";position:absolute;right:-8px;bottom:20px;border:8px solid transparent;border-right:0;border-left-color:#fff}' +
+    '#sv-chat-tip .cl{position:absolute;top:6px;right:8px;background:none;border:0;color:#9A948A;font-size:16px;line-height:1;cursor:pointer}' +
+    '@keyframes svnudge{0%,80%,100%{transform:none}86%{transform:translateY(-4px)}92%{transform:translateY(0)}96%{transform:translateY(-2px)}}' +
+    '#sv-chat-btn:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #D7263D;animation:svring 2s ease-out infinite}' +
+    '#sv-chat-btn.opened:before{display:none}' +
+    '@keyframes svring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.55);opacity:0}}' +
     '#sv-chat{position:fixed;right:22px;bottom:94px;z-index:9000;width:360px;max-width:calc(100vw - 32px);height:520px;max-height:calc(100vh - 120px);background:#FAF8F4;border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,sans-serif}' +
     '#sv-chat.open{display:flex}' +
     '#sv-chat .hd{background:#1A1918;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}' +
@@ -202,14 +210,18 @@
   var btn = document.createElement('button');
   btn.id = 'sv-chat-btn'; btn.setAttribute('aria-label', 'Chat with Sarvan');
   btn.innerHTML = '<img src="' + LOGO + '" alt="">';
-  var tip = document.createElement('div'); tip.id = 'sv-chat-tip'; tip.textContent = 'Questions? Chat with us';
+  var tip = document.createElement('div'); tip.id = 'sv-chat-tip'; tip.innerHTML = '<b>Have a question about Sarvan?</b><span>Get instant answers or book a demo</span><button type="button" class="cl" aria-label="Dismiss">×</button>';
   var box = document.createElement('div'); box.id = 'sv-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Sarvan assistant');
   box.innerHTML =
     '<div class="hd"><span class="av"><img src="' + LOGO + '" alt=""></span><div><b>Sarvan AI</b><small>Usually replies within a day</small></div><button type="button" data-restart>Start over</button></div>' +
     '<div class="bd"></div>' +
     '<form class="ft"><input type="text" autocomplete="off"><button type="submit">Send</button></form>';
   document.body.appendChild(box); document.body.appendChild(btn); document.body.appendChild(tip);
-  setTimeout(function () { if (tip.parentNode) tip.remove(); }, 8000);
+  setTimeout(function () { tip.classList.add('show'); }, 1500);
+  tip.addEventListener('click', function (ev) {
+    if (ev.target.classList.contains('cl')) { tip.remove(); return; }
+    toggle();
+  });
 
   var body = box.querySelector('.bd'), form = box.querySelector('.ft'), input = form.querySelector('input');
   var path = [], lead = {}, step = null, started = false;
@@ -316,6 +328,7 @@
     var open = box.classList.toggle('open');
     btn.innerHTML = open ? '<span class="x">×</span>' : '<img src="' + LOGO + '" alt="">';
     if (tip.parentNode) tip.remove();
+    btn.classList.add('opened');
     if (open && !started) { started = true; go('start'); }
   }
   btn.addEventListener('click', toggle);

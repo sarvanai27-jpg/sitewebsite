@@ -428,6 +428,9 @@ body.locked{overflow:hidden}
 </style>
 </head>
 <body class="locked">
+<div id="swan-splash" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#1A1918;transition:opacity .45s ease"><img src="/logo-mark-white.png" alt="" style="width:76px;height:76px;animation:swanpulse 1.4s ease-in-out infinite"></div>
+<style>@keyframes swanpulse{0%,100%{opacity:.35;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}</style>
+<script>window.addEventListener('load',function(){var s=document.getElementById('swan-splash');if(!s)return;s.style.opacity='0';setTimeout(function(){s.remove()},500)});setTimeout(function(){var s=document.getElementById('swan-splash');if(s){s.style.opacity='0';setTimeout(function(){s.remove()},500)}},6000);</script>
 <div id="door" aria-hidden="true"><div class="dl"></div><div class="dr"></div>
   <div class="dmark"><span class="dev" lang="sa">सर्व</span><span class="dname">Sarvan AI</span><span class="dtag">Finance busywork, automated.</span></div>
   <div class="skip">CLICK TO ENTER</div></div>

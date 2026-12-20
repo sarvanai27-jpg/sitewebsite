@@ -182,7 +182,7 @@
     '#sv-chat-btn{position:fixed;right:22px;bottom:22px;z-index:9000;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:#D7263D;box-shadow:0 10px 28px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;transition:transform .2s}' +
     '#sv-chat-btn:hover{transform:scale(1.07)}#sv-chat-btn img{width:34px;height:34px}' +
     '#sv-chat-btn .x{color:#fff;font:600 26px/1 system-ui,sans-serif}' +
-    '#sv-chat-tip{position:fixed;right:94px;bottom:26px;z-index:9000;background:#fff;color:#1E1E1E;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:12px 34px 12px 14px;border-radius:14px;border-left:4px solid #D7263D;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);cursor:pointer;max-width:250px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}' +
+    '#sv-chat-tip{position:fixed;right:94px;bottom:26px;z-index:9000;background:#fff;color:#1E1E1E;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:12px 34px 12px 14px;border-radius:14px;border-left:4px solid #D7263D;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);cursor:pointer;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}' +
     '#sv-chat-tip.show{opacity:1;transform:none;animation:svnudge 3.2s ease-in-out 1s infinite}' +
     '#sv-chat-tip b{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px}#sv-chat-tip span{font-size:12.5px;color:#6B665E}' +
     '#sv-chat-tip:after{content:"";position:absolute;right:-8px;bottom:20px;border:8px solid transparent;border-right:0;border-left-color:#fff}' +
@@ -196,7 +196,7 @@
     '#sv-chat .hd{background:#1A1918;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}' +
     '#sv-chat .hd .av{width:32px;height:32px;border-radius:50%;background:#D7263D;display:flex;align-items:center;justify-content:center}#sv-chat .hd .av img{width:20px;height:20px}' +
     '#sv-chat .hd b{display:block;font-size:14px}#sv-chat .hd small{font-size:11.5px;color:#B5AFA5}' +
-    '#sv-chat .hd button{background:none;border:0;color:#B5AFA5;font-size:12px;cursor:pointer}#sv-chat .hd button:hover{color:#fff}' +
+    '#sv-chat .hd button{background:none;border:0;color:#B5AFA5;font:500 12px system-ui,sans-serif;cursor:pointer}#sv-chat .hd button:hover{color:#fff}' +
     '#sv-chat .hd [data-restart]{margin-left:auto}' +
     '#sv-chat .hd .min{width:28px;height:28px;border-radius:8px;font-size:20px;line-height:1;display:flex;align-items:flex-start;justify-content:center;padding-top:2px}#sv-chat .hd .min:hover{background:rgba(255,255,255,.12)}' +
     '#sv-chat .bd{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}' +

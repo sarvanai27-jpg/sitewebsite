@@ -329,7 +329,7 @@
       })
       .catch(function () { sending.remove(); fail(); options([{ label: '⌂ Home', next: 'start' }]); });
   }
-  function fail() { say('Something went wrong sending that. Please email us at hello@sarvanai.com.'); }
+  function fail() { say('Something went wrong sending that. Please email us at sales@sarvanai.com.'); }
 
   /* ---------- Open / close ---------- */
   function toggle() {
